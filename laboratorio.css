@@ -1,0 +1,1055 @@
+/* =====================================================
+   HERBIE — LABORATORIO RETROFUTURISTA
+   Capa visual adicional.
+   Conserva las animaciones de style.css.
+   ===================================================== */
+
+/* ---------- PALETA DEL LABORATORIO ---------- */
+
+:root {
+    --lab-marfil: #eee8d9;
+    --lab-marfil-claro: #faf6eb;
+    --lab-metal: #c5bca8;
+    --lab-metal-oscuro: #8e8779;
+    --lab-azul: #174b72;
+    --lab-azul-claro: #4d9ac3;
+    --lab-rojo: #b83c32;
+    --lab-ambar: #e4aa48;
+    --lab-verde: #78b58c;
+    --lab-tinta: #29333a;
+}
+
+/* ---------- FONDO Y DISTRIBUCIÓN ---------- */
+
+body {
+    background:
+        radial-gradient(
+            ellipse at 50% 30%,
+            rgba(71, 111, 129, 0.13),
+            transparent 52%
+        ),
+        linear-gradient(
+            145deg,
+            #d9d7cd 0%,
+            #e8e4d8 48%,
+            #d1d2ca 100%
+        );
+    background-attachment: fixed;
+}
+
+.laboratorio {
+    position: relative;
+    isolation: isolate;
+}
+
+/* ---------- ENCABEZADO TÉCNICO ---------- */
+
+.encabezado {
+    position: relative;
+    padding: 8px 12px 15px;
+    border-bottom: 1px solid rgba(57, 70, 76, 0.18);
+}
+
+.etiqueta-laboratorio {
+    color: var(--lab-azul);
+    letter-spacing: 0.2em;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.estado-laboratorio {
+    color: #69736e;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+}
+
+/* ---------- CARCASA PRINCIPAL ---------- */
+
+.consola {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.72),
+            transparent 28%
+        ),
+        linear-gradient(
+            160deg,
+            var(--lab-marfil-claro) 0%,
+            var(--lab-marfil) 48%,
+            #d9d1c0 100%
+        );
+
+    border: 1px solid rgba(104, 97, 82, 0.72);
+    border-radius: 23px;
+
+    box-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.85) inset,
+        0 -3px 0 rgba(105, 95, 77, 0.18) inset,
+        0 5px 0 #b5aa95,
+        0 7px 0 rgba(255, 255, 255, 0.42),
+        0 12px 0 rgba(65, 62, 52, 0.09),
+        0 22px 38px rgba(38, 46, 48, 0.17);
+}
+
+.consola::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(143, 133, 113, 0.24);
+    border-radius: 17px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.consola::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 12%;
+    width: 76%;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.85),
+        transparent
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.pantalla-marco,
+.panel-controles,
+.panel-inferior {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- MARCO DEL CRT ---------- */
+
+.pantalla-marco {
+    padding: 12px;
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #bcb4a2,
+            #e8e0d0 22%,
+            #c9c0ae 70%,
+            #aaa18f
+        );
+
+    border: 1px solid rgba(111, 104, 90, 0.65);
+
+    box-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.8) inset,
+        0 -2px 0 rgba(96, 88, 75, 0.18) inset,
+        0 4px 9px rgba(45, 47, 43, 0.12);
+}
+
+/* ---------- PANEL DE BOTONES ---------- */
+
+.panel-controles {
+    gap: 14px;
+    padding: 18px 16px 16px;
+}
+
+.grupo-boton {
+    position: relative;
+    padding: 7px;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.62),
+        rgba(190, 182, 164, 0.28)
+    );
+
+    border: 1px solid rgba(132, 123, 105, 0.3);
+
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.85) inset,
+        0 2px 3px rgba(58, 58, 50, 0.05);
+}
+
+.boton {
+    transition:
+        transform 140ms ease,
+        box-shadow 140ms ease,
+        filter 140ms ease;
+}
+
+.boton-despertar {
+    background: linear-gradient(
+        180deg,
+        #d85b4c 0%,
+        var(--lab-rojo) 48%,
+        #8e2926 100%
+    );
+
+    border: 1px solid #812c28;
+
+    box-shadow:
+        0 3px 0 #782a26,
+        0 4px 7px rgba(74, 36, 30, 0.18),
+        0 1px 0 rgba(255, 255, 255, 0.35) inset;
+
+    color: #fff8ed;
+    text-shadow: 0 1px 1px rgba(70, 18, 15, 0.28);
+}
+
+.boton-despertar:hover:not(:disabled) {
+    filter: brightness(1.06);
+}
+
+.boton-despertar:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow:
+        0 1px 0 #782a26,
+        0 2px 4px rgba(74, 36, 30, 0.15);
+}
+
+.boton-melodia,
+.boton-reaccion {
+    background: linear-gradient(
+        180deg,
+        #527d98 0%,
+        var(--lab-azul) 100%
+    );
+
+    border: 1px solid #123b59;
+    box-shadow:
+        0 3px 0 #10344d,
+        0 1px 0 rgba(255, 255, 255, 0.25) inset;
+
+    color: #f4f6f3;
+}
+
+.boton-melodia:hover:not(:disabled),
+.boton-reaccion:hover:not(:disabled) {
+    filter: brightness(1.12);
+}
+
+.boton-melodia:active:not(:disabled),
+.boton-reaccion:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #10344d;
+}
+
+.boton:disabled {
+    filter: saturate(0.45);
+    cursor: not-allowed;
+}
+
+.etiqueta-boton {
+    color: #77776d;
+    letter-spacing: 0.16em;
+    font-size: 0.68rem;
+    font-weight: 800;
+}
+
+/* ---------- PANEL INFERIOR ---------- */
+
+.panel-inferior {
+    margin: 0 16px 14px;
+    padding: 13px 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    background: rgba(179, 171, 154, 0.23);
+    border: 1px solid rgba(132, 123, 105, 0.32);
+    border-radius: 12px;
+
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.7) inset;
+}
+
+.control-volumen label {
+    color: var(--lab-azul);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+}
+
+.control-volumen input[type="range"] {
+    accent-color: var(--lab-azul);
+    cursor: pointer;
+}
+
+.boton-mensaje {
+    border: 1px solid #174466;
+    border-radius: 8px;
+    padding: 9px 14px;
+
+    color: #fff8ec;
+    background: linear-gradient(
+        180deg,
+        #346d91,
+        #174568
+    );
+
+    box-shadow:
+        0 2px 0 #103550,
+        0 1px 0 rgba(255, 255, 255, 0.2) inset;
+
+    transition:
+        transform 140ms ease,
+        filter 140ms ease;
+}
+
+.boton-mensaje:hover {
+    filter: brightness(1.1);
+}
+
+.boton-mensaje:active {
+    transform: translateY(1px);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ---------- PLACA INFERIOR ---------- */
+
+.pie-laboratorio {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding: 12px 15px;
+
+    color: #5d655f;
+    border-top: 1px solid rgba(63, 72, 70, 0.23);
+
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+}
+
+@media (max-width: 520px) {
+    .consola {
+        border-radius: 17px;
+        box-shadow:
+            0 3px 0 rgba(155, 145, 126, 0.8),
+            0 12px 26px rgba(38, 46, 48, 0.14);
+    }
+
+    .pantalla-marco {
+        padding: 8px;
+        border-radius: 13px;
+    }
+
+    .panel-controles {
+        gap: 9px;
+        padding: 13px 10px;
+    }
+
+    .grupo-boton {
+        padding: 5px;
+    }
+
+    .panel-inferior {
+        margin: 0 10px 11px;
+        padding: 10px;
+        gap: 9px;
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+
+    .pie-laboratorio {
+        font-size: 0.58rem;
+        letter-spacing: 0.08em;
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boton,
+    .boton-mensaje {
+        transition: none;
+    }
+}
+
+/* ---------- PLACA TÉCNICA DE IDENTIFICACIÓN ---------- */
+
+.placa-identificacion {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    padding: 5px 13px;
+    border: 1px solid rgba(91, 102, 103, 0.45);
+    border-radius: 4px;
+
+    background: linear-gradient(
+        180deg,
+        #e8e3d6 0%,
+        #c9c2b2 48%,
+        #b8b2a4 100%
+    );
+
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.8) inset,
+        0 1px 2px rgba(44, 47, 43, 0.12);
+
+    color: #354c5a;
+    font-size: 0.54rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    white-space: nowrap;
+
+    z-index: 2;
+}
+
+.placa-indicador {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+
+    background: #286d9b;
+    box-shadow:
+        0 0 0 2px rgba(40, 109, 155, 0.12),
+        0 0 4px rgba(40, 109, 155, 0.2);
+}
+
+.placa-separador {
+    color: #8a8171;
+    font-weight: 400;
+}
+
+.control-volumen {
+    min-width: 0;
+    flex: 1 1 130px;
+}
+
+.control-volumen input[type="range"] {
+    max-width: 100%;
+}
+
+.boton-mensaje {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 520px) {
+    .panel-inferior {
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .placa-identificacion {
+        flex: 1 1 100%;
+        order: 3;
+        padding-top: 8px;
+        border-top: 1px solid rgba(132, 123, 105, 0.25);
+        font-size: 0.65rem;
+        text-align: center;
+        gap: 6px;
+        padding: 4px 9px;
+        letter-spacing: 0.09em;
+    }
+
+    .control-volumen {
+        flex: 1 1 120px;
+    }
+
+    .boton-mensaje {
+        flex: 0 1 auto;
+    }
+}
+
+/* =====================================================
+   HERBIE — SALA DE ESTAR DEL APARTAMENTO BAXTER
+   Versión exacta sin chimenea ni tubo central.
+   ===================================================== */
+
+/* ---------- ESCENARIO ---------- */
+
+.pantalla {
+    isolation: isolate;
+}
+
+.fondo-apartamento {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+
+    background: #d8d5cc;
+
+    transition:
+        opacity 2s ease,
+        filter 2.5s ease,
+        visibility 2s ease;
+}
+
+.pantalla.herbie-activo .fondo-apartamento {
+    opacity: 1;
+    visibility: visible;
+    filter: brightness(1) saturate(1);
+}
+
+.pantalla.herbie-reposo .fondo-apartamento {
+    opacity: 1;
+    visibility: visible;
+    filter: brightness(0.32) saturate(0.75);
+    transition:
+        filter 2.5s ease,
+        opacity 2.5s ease;
+}
+
+/* ---------- TECHO BLANCO ABOVEDADO, FOCOS Y ARCOS DE MADERA ---------- */
+
+.apartamento-pared {
+    position: absolute;
+    inset: 0 0 22%;
+    overflow: hidden;
+    z-index: 1;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(74, 42, 22, 0.22) 0px,
+            rgba(74, 42, 22, 0.04) 2px,
+            transparent 4px,
+            rgba(214, 158, 108, 0.14) 6px,
+            transparent 9px
+        ),
+        linear-gradient(
+            90deg,
+            #8d5d3d 0%,
+            #b7825a 16%,
+            #966444 35%,
+            #8c5e3f 65%,
+            #b7825a 84%,
+            #8d5d3d 100%
+        );
+}
+
+/* Techo blanco crema curvado con sus 4 focos empotrados */
+.apartamento-pared::before {
+    content: "";
+    position: absolute;
+    top: -12%;
+    left: -10%;
+    width: 120%;
+    height: 44%;
+    border-radius: 0 0 50% 50% / 0 0 65% 65%;
+
+    background:
+        radial-gradient(ellipse 2.4% 3.5% at 18% 42%, #fffcf0 0%, #e7c98e 48%, #7d684c 68%, transparent 74%),
+        radial-gradient(ellipse 2.5% 3.6% at 50% 34%, #fffcf0 0%, #e7c98e 48%, #7d684c 68%, transparent 74%),
+        radial-gradient(ellipse 2.3% 3.4% at 50% 55%, #fffcf0 0%, #e7c98e 48%, #7d684c 68%, transparent 74%),
+        radial-gradient(ellipse 2.4% 3.5% at 82% 42%, #fffcf0 0%, #e7c98e 48%, #7d684c 68%, transparent 74%),
+        linear-gradient(
+            180deg,
+            #c6c4bb 0%,
+            #dad7cf 58%,
+            #ebe8e0 100%
+        );
+
+    box-shadow:
+        0 4px 10px rgba(48, 34, 22, 0.25),
+        inset 0 -2px 0 rgba(255, 255, 255, 0.65);
+
+    z-index: 4;
+}
+
+.apartamento-pared::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 10%;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(64, 48, 36, 0.35) 100%
+    );
+    z-index: 2;
+}
+
+/* ---------- GRAN VENTANAL PANORÁMICO EN ARCO ---------- */
+
+.apartamento-ventana {
+    position: absolute;
+    top: 12%;
+    left: 6%;
+    width: 88%;
+    height: 62%;
+    overflow: hidden;
+
+    border: 3px solid #969895;
+    border-radius: 50% 50% 0 0 / 72% 72% 0 0;
+
+    background: #eef4f4;
+
+    box-shadow:
+        0 0 0 6px #9e6c4b,
+        0 0 0 8px rgba(72, 42, 24, 0.45),
+        inset 0 12px 24px rgba(102, 128, 138, 0.14);
+
+    z-index: 2;
+}
+
+/* Cielo luminoso retrofuturista de Nueva York */
+.ventana-cielo {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 30%,
+            #ffffff 0%,
+            #f3f7f4 36%,
+            #d4e4e6 78%,
+            #c2d6dc 100%
+        );
+}
+
+/* Retícula metálica del ventanal */
+.ventana-cielo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 0%,
+            transparent 16%,
+            rgba(145, 148, 146, 0.85) 16%, rgba(145, 148, 146, 0.85) 16.9%, transparent 16.9%,
+            transparent 33%,
+            rgba(145, 148, 146, 0.85) 33%, rgba(145, 148, 146, 0.85) 33.9%, transparent 33.9%,
+            transparent 66%,
+            rgba(145, 148, 146, 0.85) 66%, rgba(145, 148, 146, 0.85) 66.9%, transparent 66.9%,
+            transparent 83%,
+            rgba(145, 148, 146, 0.85) 83%, rgba(145, 148, 146, 0.85) 83.9%, transparent 83.9%
+        ),
+        linear-gradient(
+            180deg,
+            transparent 0%,
+            transparent 31%,
+            rgba(155, 158, 155, 0.8) 31%, rgba(155, 158, 155, 0.8) 32%, transparent 32%,
+            transparent 58%,
+            rgba(155, 158, 155, 0.8) 58%, rgba(155, 158, 155, 0.8) 59%, transparent 59%,
+            transparent 81%,
+            rgba(145, 148, 146, 0.88) 81%, rgba(145, 148, 146, 0.88) 82.4%, transparent 82.4%
+        );
+}
+
+/* Terraza blanca exterior y mobiliario retrofuturista en SVG */
+.ventana-cielo::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 26%;
+    z-index: 4;
+
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 120' preserveAspectRatio='none'><!-- Murete blanco y suelo de la terraza --><rect x='0' y='44' width='900' height='8' fill='%23ffffff' opacity='0.92'/><rect x='0' y='52' width='900' height='68' fill='%23edeae1' opacity='0.95'/><line x1='0' y1='52' x2='900' y2='52' stroke='%23d4cfc3' stroke-width='2'/><!-- JUEGO DE COMEDOR IZQUIERDO (mesa y 3 sillas de alambre estilo Platner) --><g transform='translate(75, 22)'><!-- Silla izquierda --><ellipse cx='18' cy='26' rx='18' ry='11' fill='%23595d5a'/><path d='M8 34 L12 68 M28 34 L24 68 M18 36 L18 68' stroke='%238c918e' stroke-width='2'/><!-- Mesa redonda blanca --><ellipse cx='62' cy='22' rx='36' ry='8' fill='%23ffffff' stroke='%23d5d1c7' stroke-width='1.5'/><rect x='58' y='30' width='8' height='36' fill='%23dcd9d0'/><ellipse cx='62' cy='66' rx='16' ry='4' fill='%23c8c4bb'/><!-- Silla central trasera --><ellipse cx='62' cy='10' rx='16' ry='9' fill='%236d716e'/><!-- Silla derecha --><ellipse cx='106' cy='28' rx='18' ry='11' fill='%23525653'/><path d='M96 36 L100 68 M116 36 L112 68 M106 38 L106 68' stroke='%238c918e' stroke-width='2'/></g><!-- Banqueta / taburete blanco extremo izquierdo --><g transform='translate(28, 36)'><ellipse cx='16' cy='8' rx='14' ry='5' fill='%23f7f6f2' stroke='%23d5d2c9' stroke-width='1'/><path d='M10 12 L10 42 M22 12 L22 42' stroke='%23d5d2c9' stroke-width='2'/></g><!-- TRES TUMBONAS BLANCAS DERECHA --><g transform='translate(565, 24)' stroke='%23cfccc2' stroke-width='1.5' fill='%23f9f8f4'><!-- Tumbona 1 --><path d='M0 32 L18 14 L52 14 L68 38 L12 38 Z'/><line x1='10' y1='38' x2='10' y2='58' stroke='%23bdbab0' stroke-width='2'/><line x1='58' y1='38' x2='58' y2='58' stroke='%23bdbab0' stroke-width='2'/><!-- Tumbona 2 --><g transform='translate(88, 0)'><path d='M0 32 L18 14 L52 14 L68 38 L12 38 Z'/><line x1='10' y1='38' x2='10' y2='58' stroke='%23bdbab0' stroke-width='2'/><line x1='58' y1='38' x2='58' y2='58' stroke='%23bdbab0' stroke-width='2'/></g><!-- Tumbona 3 --><g transform='translate(176, 0)'><path d='M0 32 L18 14 L52 14 L68 38 L12 38 Z'/><line x1='10' y1='38' x2='10' y2='58' stroke='%23bdbab0' stroke-width='2'/><line x1='58' y1='38' x2='58' y2='58' stroke='%23bdbab0' stroke-width='2'/></g></g><!-- Sombras sutiles bajo los muebles --><ellipse cx='137' cy='90' rx='56' ry='6' fill='%23c4bfb2' opacity='0.5'/><ellipse cx='690' cy='82' rx='125' ry='6' fill='%23c4bfb2' opacity='0.45'/></svg>") center bottom / 100% 100% no-repeat;
+}
+
+/* Silueta urbana lejana */
+.ciudad-fondo {
+    position: absolute;
+    inset: 14% 0 20%;
+    opacity: 0.55;
+    z-index: 2;
+}
+
+.ciudad-principal {
+    position: absolute;
+    inset: 16% 0 20%;
+    z-index: 3;
+}
+
+.edificio {
+    position: absolute;
+    bottom: 0;
+    display: block;
+}
+
+.ciudad-f1 {
+    left: 2%;
+    width: 10%;
+    height: 45%;
+    background: #a1b2b6;
+    clip-path: polygon(0 20%, 35% 20%, 35% 0, 65% 0, 65% 20%, 100% 20%, 100% 100%, 0 100%);
+}
+
+.ciudad-f2 {
+    left: 14%;
+    width: 11%;
+    height: 62%;
+    background: #b0bfc1;
+    clip-path: polygon(25% 15%, 75% 15%, 75% 0, 88% 0, 88% 15%, 100% 24%, 0 24%, 0 100%, 100% 100%, 100% 24%);
+}
+
+.ciudad-f3 {
+    left: 29%;
+    width: 13%;
+    height: 42%;
+    background: #9bb0b6;
+    clip-path: polygon(0 18%, 100% 18%, 100% 100%, 0 100%);
+}
+
+.ciudad-f4 {
+    left: 43%;
+    width: 12%;
+    height: 58%;
+    background: #a7b8bb;
+    clip-path: polygon(0 15%, 45% 0, 100% 15%, 100% 100%, 0 100%);
+}
+
+.ciudad-f5 {
+    left: 61%;
+    width: 11%;
+    height: 52%;
+    background: #98aab0;
+    clip-path: polygon(0 28%, 50% 0, 100% 28%, 100% 100%, 0 100%);
+}
+
+.ciudad-f6 {
+    left: 84%;
+    width: 14%;
+    height: 58%;
+    background: #95a7ac;
+    clip-path: polygon(0 20%, 30% 20%, 30% 0, 70% 0, 70% 18%, 100% 18%, 100% 100%, 0 100%);
+}
+
+.ciudad-p1 {
+    left: 7%;
+    width: 12%;
+    height: 60%;
+    background: #b8c2be;
+    clip-path: polygon(42% 100%, 42% 38%, 12% 30%, 50% 24%, 88% 30%, 58% 38%, 58% 100%);
+}
+
+.ciudad-p2 {
+    left: 20%;
+    width: 12%;
+    height: 48%;
+    background: #879895;
+    clip-path: polygon(0 12%, 68% 12%, 68% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.ciudad-p3 {
+    left: 34%;
+    width: 11%;
+    height: 36%;
+    background: #a9b4ae;
+    clip-path: polygon(0 22%, 100% 22%, 100% 100%, 0 100%);
+}
+
+.ciudad-p4 {
+    left: 52%;
+    width: 10%;
+    height: 52%;
+    background: #7d8f8e;
+    clip-path: polygon(0 10%, 28% 10%, 28% 0, 72% 0, 72% 10%, 100% 10%, 100% 100%, 0 100%);
+}
+
+.ciudad-p5 {
+    left: 65%;
+    width: 7%;
+    height: 64%;
+    background: #8e9fa2;
+    clip-path: polygon(50% 0%, 100% 28%, 100% 100%, 0% 100%, 0% 28%);
+}
+
+.ciudad-p6 {
+    left: 73%;
+    width: 11%;
+    height: 92%;
+    background:
+        radial-gradient(circle at 50% 11%, #aeb8b8 0 18%, transparent 20%),
+        linear-gradient(180deg, #b8c2c1 0%, #98a9a9 100%);
+    clip-path: polygon(0% 100%, 14% 12%, 34% 2%, 66% 2%, 86% 12%, 100% 100%, 66% 100%, 66% 32%, 50% 22%, 34% 32%, 34% 100%);
+}
+
+.ciudad-p7 {
+    left: 88%;
+    width: 11%;
+    height: 54%;
+    background: #7b9094;
+    clip-path: polygon(0 14%, 40% 14%, 40% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.ciudad-principal::after {
+    content: "";
+    position: absolute;
+    inset: 25% 2% 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0 10px,
+        rgba(244, 240, 224, 0.38) 10px 12px,
+        transparent 12px 18px
+    );
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* ---------- MÓVIL ESTILO CALDER (SVG EXACTO CON LÍNEAS CURVAS CONECTADAS) ---------- */
+
+.ventana-brillo {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+
+    background:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 320' preserveAspectRatio='xMidYMin meet'><g fill='none' stroke='%23252827' stroke-width='1.5' stroke-linecap='round'><line x1='400' y1='0' x2='400' y2='28'/><path d='M235 66 Q320 26 400 28 Q505 26 575 72'/><path d='M210 112 Q245 78 282 70'/><path d='M260 44 L268 78'/><path d='M330 22 L338 56'/><path d='M452 24 L468 74'/><path d='M512 40 L526 116'/><path d='M562 66 Q610 92 642 132'/><path d='M482 118 Q526 98 568 122'/></g><ellipse cx='210' cy='112' rx='8' ry='14' transform='rotate(-22 210 112)' fill='%238c2620'/><ellipse cx='260' cy='44' rx='10' ry='6' transform='rotate(18 260 44)' fill='%23222625'/><circle cx='282' cy='70' r='5.5' fill='%23222625'/><ellipse cx='338' cy='56' rx='6' ry='10' transform='rotate(-30 338 56)' fill='%23222625'/><circle cx='468' cy='74' r='6' fill='%238c2620'/><ellipse cx='482' cy='118' rx='12' ry='7' transform='rotate(14 482 118)' fill='%23c89838'/><circle cx='526' cy='116' r='8' fill='%23565e5b'/><ellipse cx='568' cy='122' rx='7' ry='13' transform='rotate(28 568 122)' fill='%23232624'/><ellipse cx='642' cy='132' rx='6' ry='11' transform='rotate(-16 642 132)' fill='%23333836'/></svg>") center top / 100% auto no-repeat,
+        linear-gradient(
+            112deg,
+            rgba(255, 255, 255, 0.14) 0%,
+            transparent 26%,
+            transparent 76%,
+            rgba(255, 255, 255, 0.08) 100%
+        );
+}
+
+/* Eliminamos cualquier línea extra heredada del antiguo tubo de chimenea */
+.apartamento-ventana::after {
+    display: none;
+    content: none;
+}
+
+/* ---------- ILUMINACIÓN NATURAL ---------- */
+
+.apartamento-luz {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 38%,
+            rgba(255, 250, 238, 0.16) 0%,
+            transparent 65%
+        );
+
+    opacity: 1;
+    transition: opacity 2.5s ease;
+}
+
+.pantalla.herbie-reposo .apartamento-luz {
+    opacity: 0.25;
+}
+
+/* ---------- VEGETACIÓN EN AMBAS ESQUINAS (MESETAS REALES EN EL SUELO) ---------- */
+
+.apartamento-vegetacion {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 20%;
+    height: 24%;
+    width: 100%;
+    z-index: 3;
+    pointer-events: none;
+    filter: none;
+    opacity: 1;
+
+    /* Mesetas/plataformas en el suelo (izquierda y derecha) con tapa, frente y sombra */
+    background:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 140' preserveAspectRatio='none'><defs><linearGradient id='frenteMeseta' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%239b9182'/><stop offset='65%' stop-color='%23756c5f'/><stop offset='100%' stop-color='%234d463c'/></linearGradient><linearGradient id='tapaMeseta' x1='0' y1='0' x2='1' y2='0'><stop offset='0%' stop-color='%23b5aa99'/><stop offset='50%' stop-color='%23ded6c7'/><stop offset='100%' stop-color='%239e9485'/></linearGradient></defs><!-- Sombra de contacto en el suelo --><ellipse cx='120' cy='131' rx='108' ry='8' fill='%231b1916' opacity='0.38'/><ellipse cx='880' cy='131' rx='108' ry='8' fill='%231b1916' opacity='0.38'/><!-- Meseta izquierda --><polygon points='8,92 222,92 234,106 0,106' fill='url(%23tapaMeseta)'/><rect x='8' y='106' width='214' height='21' rx='2' fill='url(%23frenteMeseta)'/><line x1='10' y1='106.5' x2='220' y2='106.5' stroke='%23efe9dc' stroke-width='1.5' opacity='0.75'/><!-- Meseta derecha --><polygon points='778,92 992,92 1000,106 766,106' fill='url(%23tapaMeseta)'/><rect x='778' y='106' width='214' height='21' rx='2' fill='url(%23frenteMeseta)'/><line x1='780' y1='106.5' x2='990' y2='106.5' stroke='%23efe9dc' stroke-width='1.5' opacity='0.75'/></svg>") center bottom / 100% 58% no-repeat;
+}
+
+.apartamento-vegetacion::before {
+    content: "";
+    position: absolute;
+    left: 1.5%;
+    bottom: 13%;
+    width: 21%;
+    height: 78%;
+    z-index: 2;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 110'><g fill='%233d612d'><path d='M35 110 Q18 65 8 28 Q34 55 48 110Z'/><path d='M55 110 Q52 58 46 18 Q74 52 72 110Z'/><path d='M78 110 Q92 60 115 26 Q102 68 90 110Z'/><path d='M25 110 Q60 72 118 58 Q74 88 45 110Z'/></g><g fill='%235a823c'><path d='M20 110 Q8 78 2 52 Q24 72 34 110Z'/><path d='M62 110 Q68 62 78 28 Q84 68 78 110Z'/><path d='M95 110 Q118 76 150 56 Q126 88 108 110Z'/></g><g fill='%2329441f'><path d='M44 110 Q38 74 28 46 Q52 70 60 110Z'/><path d='M84 110 Q105 78 132 54 Q108 88 94 110Z'/></g></svg>") left bottom / contain no-repeat;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.apartamento-vegetacion::after {
+    content: "";
+    position: absolute;
+    right: 1.5%;
+    left: auto;
+    bottom: 13%;
+    width: 21%;
+    height: 78%;
+    z-index: 2;
+    transform: scaleX(-1);
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 110'><g fill='%233d612d'><path d='M35 110 Q18 65 8 28 Q34 55 48 110Z'/><path d='M55 110 Q52 58 46 18 Q74 52 72 110Z'/><path d='M78 110 Q92 60 115 26 Q102 68 90 110Z'/><path d='M25 110 Q60 72 118 58 Q74 88 45 110Z'/></g><g fill='%235a823c'><path d='M20 110 Q8 78 2 52 Q24 72 34 110Z'/><path d='M62 110 Q68 62 78 28 Q84 68 78 110Z'/><path d='M95 110 Q118 76 150 56 Q126 88 108 110Z'/></g><g fill='%2329441f'><path d='M44 110 Q38 74 28 46 Q52 70 60 110Z'/><path d='M84 110 Q105 78 132 54 Q108 88 94 110Z'/></g></svg>") left bottom / contain no-repeat;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* ---------- CONVERSATION PIT (PERSPECTIVA REALISTA DE FOSO Y SOFÁS) ---------- */
+
+.apartamento-asientos {
+    position: absolute;
+    left: 1.5%;
+    bottom: 1.5%;
+    width: 97%;
+    height: 36.5%;
+    z-index: 4;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 280' preserveAspectRatio='none'><defs><linearGradient id='bordeExterior' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23cfd5d6'/><stop offset='50%' stop-color='%23a6b2b6'/><stop offset='100%' stop-color='%237c888c'/></linearGradient><radialGradient id='alfombraCentro' cx='50%' cy='58%' r='54%'><stop offset='0%' stop-color='%23d7e5ea'/><stop offset='68%' stop-color='%23bdd0d8'/><stop offset='100%' stop-color='%2391aab6'/></radialGradient><linearGradient id='respaldoAzul' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%236c93a6'/><stop offset='45%' stop-color='%2343697d'/><stop offset='100%' stop-color='%23233c4a'/></linearGradient><linearGradient id='asientoAzul' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23567d92'/><stop offset='100%' stop-color='%232c4959'/></linearGradient><linearGradient id='frenteSofa' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%233b5d70'/><stop offset='100%' stop-color='%231d323e'/></linearGradient><linearGradient id='escalonGrad' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%237799aa'/><stop offset='100%' stop-color='%234c6d7f'/></linearGradient></defs><!-- Aro exterior del foso integrado al suelo --><path d='M18 178 C18 102 215 62 500 62 C785 62 982 102 982 178 C982 238 792 272 500 272 C208 272 18 238 18 178 Z' fill='url(%23bordeExterior)'/><!-- Talud / pared interior del foso --><path d='M44 176 C44 112 224 76 500 76 C776 76 956 112 956 176 C956 226 778 254 500 254 C222 254 44 226 44 176 Z' fill='%232a4452'/><!-- Piso hundido de alfombra azul celeste --><path d='M78 178 C78 128 242 98 500 98 C758 98 922 128 922 178 C922 218 760 242 500 242 C240 242 78 218 78 178 Z' fill='url(%23alfombraCentro)'/><!-- Escalones curvos centrales al fondo --><g fill='none' stroke-linecap='round'><path d='M365 92 Q500 84 635 92' stroke='%23597a8c' stroke-width='10'/><path d='M355 104 Q500 95 645 104' stroke='%237294a6' stroke-width='10'/><path d='M344 117 Q500 107 656 117' stroke='%238fb0c0' stroke-width='10'/><path d='M332 131 Q500 120 668 131' stroke='%23aec8d4' stroke-width='9'/></g><!-- Sombra suave bajo el borde frontal del foso --><path d='M92 212 Q500 264 908 212' fill='none' stroke='%231b2e38' stroke-width='12' opacity='0.22'/><!-- SOFÁ IZQUIERDO: respaldo alto, brazos rectos y módulos curvos --><g><!-- Pared frontal / zócalo --><path d='M62 172 C62 126 196 92 366 88 L374 118 C236 124 134 148 134 178 C134 204 206 226 308 238 L296 258 C166 244 62 216 62 172 Z' fill='url(%23frenteSofa)'/><!-- Respaldo acanalado --><path d='M62 162 C62 114 196 80 366 76 L368 104 C226 108 122 134 122 164 C122 188 194 208 298 220 L308 238 C184 226 62 200 62 162 Z' fill='url(%23respaldoAzul)'/><!-- Asiento tapizado --><path d='M124 166 C124 138 218 114 366 110 L372 132 C244 136 178 152 178 172 C178 190 232 206 318 216 L298 220 C196 208 124 188 124 166 Z' fill='url(%23asientoAzul)'/><!-- Divisiones de módulos --><path d='M145 118 L156 144 M206 98 L215 126 M274 86 L280 114 M332 80 L336 108' stroke='%231b303c' stroke-width='2.4' opacity='0.55'/><!-- Brazo terminal izquierdo --><rect x='345' y='76' width='28' height='44' rx='3' fill='%234b7186' stroke='%23233b49' stroke-width='1.5'/><!-- Cojines cuadrados redondeados apoyados en el respaldo --><rect x='118' y='142' width='32' height='24' rx='6' transform='rotate(-16 134 154)' fill='%23c86d52' stroke='%23e8a691' stroke-width='1.2'/><rect x='184' y='112' width='28' height='22' rx='6' transform='rotate(-6 198 123)' fill='%23335466' stroke='%23597f94' stroke-width='1'/><rect x='256' y='92' width='30' height='21' rx='6' transform='rotate(6 271 102)' fill='%23dfa292' stroke='%23f5cec3' stroke-width='1.2'/></g><!-- SOFÁ DERECHO: respaldo alto, brazos rectos y módulos curvos --><g><!-- Pared frontal / zócalo --><path d='M938 172 C938 126 804 92 634 88 L626 118 C764 124 866 148 866 178 C866 204 794 226 692 238 L704 258 C834 244 938 216 938 172 Z' fill='url(%23frenteSofa)'/><!-- Respaldo acanalado --><path d='M938 162 C938 114 804 80 634 76 L632 104 C774 108 878 134 878 164 C878 188 806 208 702 220 L692 238 C816 226 938 200 938 162 Z' fill='url(%23respaldoAzul)'/><!-- Asiento tapizado --><path d='M876 166 C876 138 782 114 634 110 L628 132 C756 136 822 152 822 172 C822 190 768 206 682 216 L702 220 C804 208 876 188 876 166 Z' fill='url(%23asientoAzul)'/><!-- Divisiones de módulos --><path d='M855 118 L844 144 M794 98 L785 126 M726 86 L720 114 M668 80 L664 108' stroke='%231b303c' stroke-width='2.4' opacity='0.55'/><!-- Brazo terminal derecho --><rect x='627' y='76' width='28' height='44' rx='3' fill='%234b7186' stroke='%23233b49' stroke-width='1.5'/><!-- Cojines cuadrados redondeados apoyados en el respaldo --><rect x='714' y='92' width='30' height='21' rx='6' transform='rotate(-6 729 102)' fill='%23c8bfb2' stroke='%23e6dfd5' stroke-width='1.2'/><rect x='788' y='112' width='28' height='22' rx='6' transform='rotate(6 802 123)' fill='%23335466' stroke='%23597f94' stroke-width='1'/><rect x='850' y='142' width='32' height='24' rx='6' transform='rotate(16 866 154)' fill='%23d4b494' stroke='%23edd5bc' stroke-width='1.2'/></g><!-- MESITA TULIPÁN IZQUIERDA con pedestal --><g transform='translate(328, 174)'><ellipse cx='0' cy='42' rx='18' ry='5' fill='%238ea4b0' opacity='0.6'/><path d='M-14 42 Q-4 34 -3 14 L3 14 Q4 34 14 42 Z' fill='%23e5e2da'/><ellipse cx='0' cy='10' rx='44' ry='12' fill='%23f7f6f1' stroke='%23cfd3d5' stroke-width='1.5'/></g><!-- MESITA TULIPÁN DERECHA con pedestal --><g transform='translate(672, 174)'><ellipse cx='0' cy='42' rx='18' ry='5' fill='%238ea4b0' opacity='0.6'/><path d='M-14 42 Q-4 34 -3 14 L3 14 Q4 34 14 42 Z' fill='%23e5e2da'/><ellipse cx='0' cy='10' rx='44' ry='12' fill='%23f7f6f1' stroke='%23cfd3d5' stroke-width='1.5'/></g></svg>") center bottom / 100% 100% no-repeat;
+}
+
+/* ---------- SUELO DE LOSAS DE PIEDRA GRIS ---------- */
+
+.apartamento-suelo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22%;
+    z-index: 2;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 18%, rgba(65, 62, 58, 0.22) 18.2%, transparent 18.6%,
+            transparent 48%, rgba(65, 62, 58, 0.18) 48.2%, transparent 48.6%,
+            transparent 81%, rgba(65, 62, 58, 0.22) 81.2%, transparent 81.6%
+        ),
+        linear-gradient(
+            0deg,
+            transparent 42%, rgba(65, 62, 58, 0.16) 42.3%, transparent 42.8%
+        ),
+        linear-gradient(
+            180deg,
+            #9d9991 0%,
+            #8d8880 55%,
+            #73706a 100%
+        );
+
+    box-shadow: inset 0 6px 12px rgba(34, 32, 28, 0.2);
+    opacity: 1;
+}
+
+/* ---------- UNIFICACIÓN CINEMATOGRÁFICA ---------- */
+
+.fondo-apartamento::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            transparent 45%,
+            rgba(23, 28, 28, 0.16) 100%
+        );
+
+    pointer-events: none;
+}
+
+.pantalla > :not(.fondo-apartamento):not(.sonido-sueno):not(.aura-melodia) {
+    position: relative;
+    z-index: 10;
+}
+
+.pantalla .sonido-sueno {
+    position: absolute;
+    z-index: 15;
+}
+
+/* ---------- ADAPTACIÓN A PANTALLAS PEQUEÑAS ---------- */
+
+@media (max-width: 520px) {
+    .apartamento-ventana {
+        top: 12%;
+        left: 5%;
+        width: 90%;
+        height: 60%;
+        border-width: 2px;
+    }
+
+    .apartamento-asientos {
+        left: 1%;
+        width: 98%;
+        height: 34%;
+    }
+}
+
+/* Legibilidad del texto de estado sobre la sala iluminada */
+.pantalla.herbie-activo .estado-pantalla {
+    padding: 5px 12px;
+    border-radius: 999px;
+    color: #203744;
+    background: rgba(244, 241, 234, 0.78);
+    box-shadow: 0 2px 6px rgba(24, 34, 40, 0.14);
+    backdrop-filter: blur(2px);
+}
+
+/* Legibilidad del texto de estado sobre la sala (activo y en reposo) */
+.pantalla.herbie-activo .estado-pantalla,
+.pantalla.herbie-reposo .estado-pantalla {
+    padding: 5px 12px;
+    border-radius: 999px;
+    color: #203744;
+    background: rgba(244, 241, 234, 0.78);
+    box-shadow: 0 2px 6px rgba(24, 34, 40, 0.14);
+    backdrop-filter: blur(2px);
+}
+
+.pantalla.herbie-reposo .estado-pantalla {
+    color: #e8f0f4;
+    background: rgba(20, 32, 38, 0.65);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fondo-apartamento,
+    .apartamento-luz {
+        transition: none;
+    }
+}
+/* Móvil: el panel inferior va en filas. En columna, la base de 120px
+   del volumen se convertía en altura y dejaba un hueco vacío. */
+@media (max-width: 600px) {
+    .panel-inferior {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+}

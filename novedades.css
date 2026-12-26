@@ -1,0 +1,227 @@
+/* =====================================================
+   DETALLES DE LOS 4 FANTÁSTICOS
+   ===================================================== */
+
+/* ---------- PLACA CON EL LOGO ---------- */
+.etiqueta-laboratorio { display: flex; align-items: center; gap: 10px; }
+.logo-4 {
+    width: 34px; height: 34px; flex-shrink: 0;
+    padding: 2px; border-radius: 50%;
+    background: linear-gradient(145deg, #fdfbf4, #bdb5a2);
+    box-shadow: 0 2px 4px rgba(40, 45, 45, .3);
+}
+
+/* ---------- NOTA DE REED ---------- */
+.nota-reed {
+    position: relative;
+    margin: 6px 0 0; padding: 10px 14px 8px;
+    width: 150px;
+    font: italic 13px/1.35 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    color: #28465a; text-align: center;
+    background: #f7e9a8;
+    box-shadow: 0 3px 6px rgba(60, 50, 20, .22);
+    transform: rotate(2.5deg);
+}
+.nota-reed span { display: block; text-align: right; }
+.nota-reed::before {
+    content: ""; position: absolute; top: -7px; left: 50%;
+    width: 46px; height: 14px; margin-left: -23px;
+    background: rgba(255, 255, 255, .6);
+    border: 1px solid rgba(120, 110, 90, .2);
+    transform: rotate(-4deg);
+}
+@media (min-width: 900px) {
+    .nota-reed { position: absolute; right: 22px; top: 24px; margin: 0; }
+}
+
+/* ---------- MEDIDOR Y PILOTOS ---------- */
+.medidor { display: flex; align-items: center; gap: 8px; }
+.medidor svg {
+    width: 86px; height: 46px;
+    background: #f6efd9; border: 2px solid #8e8779; border-radius: 8px 8px 4px 4px;
+    box-shadow: inset 0 2px 5px rgba(60, 50, 30, .25);
+}
+.medidor .aguja { transform-origin: 45px 42px; transform: rotate(-58deg); }
+.pilotos { display: flex; flex-direction: column-reverse; gap: 4px; }
+.pilotos i { width: 8px; height: 8px; border-radius: 50%; background: #8e8779; }
+.pilotos i.encendido:nth-child(1) { background: #5fce86; box-shadow: 0 0 7px #5fce86; }
+.pilotos i.encendido:nth-child(2) { background: #f0b63f; box-shadow: 0 0 7px #f0b63f; }
+.pilotos i.encendido:nth-child(3) { background: #e8594b; box-shadow: 0 0 7px #e8594b; }
+
+/* ---------- ENCENDIDO DE TELEVISOR ---------- */
+#pantalla > .arranque-crt {
+    position: absolute; inset: 0; z-index: 30;
+    display: grid; place-items: center;
+    pointer-events: none; opacity: 0; visibility: hidden;
+    background: #07100f;
+}
+.arranque-crt img { width: 130px; opacity: 0; filter: brightness(1.5); }
+.arranque-crt::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%;
+    height: 3px; background: #e8fbff; box-shadow: 0 0 18px #bfefff;
+    transform: scaleX(0);
+}
+#pantalla > .arranque-crt.activo { animation: crt-fondo 1.7s ease-in forwards; }
+.arranque-crt.activo::after { animation: crt-linea .55s ease-out forwards; }
+.arranque-crt.activo img { animation: crt-logo 1.25s .35s ease-out forwards; }
+@keyframes crt-fondo {
+    0%, 70% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+}
+@keyframes crt-linea {
+    0% { transform: scaleX(0); opacity: 1; }
+    70% { transform: scaleX(1); opacity: 1; }
+    100% { transform: scaleX(1) scaleY(30); opacity: 0; }
+}
+@keyframes crt-logo {
+    0% { opacity: 0; transform: scale(.7); }
+    30%, 75% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.08); }
+}
+
+/* ---------- NOCHE EN REPOSO ---------- */
+.pantalla.herbie-reposo .fondo-apartamento { filter: brightness(.6) saturate(.9); }
+
+.cielo-noche, .luces-ciudad {
+    position: absolute; inset: 0;
+    opacity: 0; pointer-events: none;
+    transition: opacity 2.2s ease;
+}
+/* Entre el cielo de día y los edificios */
+.cielo-noche {
+    z-index: 1;
+    background:
+        radial-gradient(circle at 12% 30%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 23% 52%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 37% 24%, #fff 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 46% 46%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 58% 14%, #fff 0 1px, transparent 2px),
+        radial-gradient(circle at 66% 38%, #fff 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 91% 34%, #fff 0 1px, transparent 2px),
+        linear-gradient(180deg, #0b1533, #24406b 75%, #4a5d86);
+}
+.luna {
+    position: absolute; top: 26%; left: 77%;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #fff4cf; box-shadow: 0 0 22px #ffeaa8;
+}
+.luces-ciudad { z-index: 3; }
+.luces-ciudad i {
+    position: absolute; width: 3px; height: 4px;
+    background: #ffe28a; box-shadow: 0 0 6px 1px #ffd25e;
+    animation: parpadeo 6s ease-in-out infinite;
+}
+@keyframes parpadeo { 50% { opacity: .35; } }
+.pantalla.herbie-reposo .cielo-noche,
+.pantalla.herbie-reposo .luces-ciudad { opacity: 1; }
+.ciudad-fondo, .ciudad-principal { transition: filter 2.2s ease; }
+.pantalla.herbie-reposo .ciudad-fondo,
+.pantalla.herbie-reposo .ciudad-principal { filter: brightness(.5) saturate(1.2); }
+
+/* ---------- OBJETOS VOLADORES (detrás del ventanal) ---------- */
+.volador { position: absolute; z-index: 3; opacity: 0; pointer-events: none; }
+.volador svg { display: block; width: 100%; overflow: visible; }
+
+.fantasticar { width: 22%; left: -28%; top: 12%; }
+.pantalla.vuela-fantasticar .fantasticar { animation: cruzar 3.2s cubic-bezier(.4, .1, .6, .9); }
+@keyframes cruzar {
+    0% { left: -28%; top: 30%; opacity: 1; }
+    50% { top: 8%; }
+    100% { left: 104%; top: 28%; opacity: 1; }
+}
+
+.estela-fuego {
+    width: 34%; height: 12px; left: -36%; top: 55%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #e8502c 45%, #ff9a2e 75%, #ffe27a);
+    filter: drop-shadow(0 0 8px #ff8a2a);
+    rotate: -10deg;
+}
+.estela-fuego::after {
+    content: ""; position: absolute; right: -6px; top: -5px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: radial-gradient(circle, #fffbe0, #ffc83d 45%, rgba(255, 110, 30, 0) 72%);
+}
+.pantalla.vuela-fuego .estela-fuego { animation: llamarada 1.9s ease-in; }
+@keyframes llamarada {
+    0% { left: -36%; top: 62%; opacity: 1; }
+    100% { left: 105%; top: 22%; opacity: 1; }
+}
+
+.cohete { width: 3.2%; min-width: 14px; left: 27%; top: 80%; }
+.cohete.volando { animation: despegar 7s cubic-bezier(.55, .05, .8, .5); }
+@keyframes despegar {
+    0% { top: 72%; opacity: 0; }
+    8% { opacity: 1; }
+    100% { top: -30%; left: 31%; opacity: 1; }
+}
+
+/* ---------- REACCIONES NUEVAS ---------- */
+.herbie-svg { overflow: visible; }
+.haz-escaneo, .gorro-chef, .batidor { display: none; }
+
+/* Fantasticar: sigue el vuelo con la cabeza */
+.herbie-svg.reaccion-fantasticar #cabeza { animation: seguir-vuelo 3.2s ease-in-out; }
+@keyframes seguir-vuelo {
+    0%, 100% { transform: rotate(0deg); }
+    15% { transform: rotate(-9deg); }
+    80% { transform: rotate(9deg); }
+}
+
+/* Fuego: sobresalto */
+.herbie-svg.reaccion-fuego #cuerpo-completo,
+.herbie-svg.reaccion-fuego #cabeza,
+.herbie-svg.reaccion-fuego #cuello { animation: sobresalto 1.1s .5s ease-out; }
+@keyframes sobresalto {
+    0%, 100% { translate: 0 0; }
+    20% { translate: 0 -16px; }
+    35% { translate: -5px -10px; }
+    50% { translate: 5px -6px; }
+    70% { translate: -3px 0; }
+}
+
+/* Análisis: carrete rápido y haz que barre */
+.herbie-svg.reaccion-analisis #carrete-interior { animation: analizar-giro .45s linear infinite; }
+@keyframes analizar-giro { to { transform: rotate(360deg); } }
+.herbie-svg.reaccion-analisis .haz-escaneo {
+    display: inline;
+    transform-box: view-box; transform-origin: 126px 105px;
+    animation: barrer 1.4s ease-in-out infinite alternate;
+}
+@keyframes barrer { from { transform: rotate(14deg); } to { transform: rotate(-32deg); } }
+.herbie-svg.reaccion-analisis #cabeza { animation: none; }
+
+/* Chef */
+.herbie-svg.reaccion-chef .gorro-chef,
+.herbie-svg.reaccion-chef .batidor { display: inline; }
+.herbie-svg.reaccion-chef #brazo-derecho {
+    transform-box: view-box; transform-origin: 208px 208px;
+    animation: batir 2.8s ease-in-out;
+}
+@keyframes batir {
+    0%, 100% { transform: rotate(0deg); }
+    15%, 85% { transform: rotate(-38deg); }
+    25%, 45%, 65% { transform: rotate(-28deg); }
+    35%, 55%, 75% { transform: rotate(-48deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .volador, .arranque-crt { display: none !important; }
+    .luces-ciudad i,
+    .herbie-svg[class*="reaccion-"] #cabeza,
+    .herbie-svg[class*="reaccion-"] #cuello,
+    .herbie-svg[class*="reaccion-"] #cuerpo-completo,
+    .herbie-svg[class*="reaccion-"] #brazo-derecho,
+    .herbie-svg[class*="reaccion-"] #carrete-interior,
+    .herbie-svg .haz-escaneo { animation: none !important; }
+}
+
+/* En reposo el letrero va pequeño a la esquina, para no tapar el ventanal */
+#pantalla.herbie-reposo .logo-herbie {
+    left: -37%; top: -8px;
+    transform: scale(.42);
+    opacity: .7;
+}
+@media (max-width: 520px) {
+    #pantalla.herbie-reposo .logo-herbie { left: -31%; }
+}

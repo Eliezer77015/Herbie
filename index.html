@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HERBIE - Laboratorio</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="herbie-animaciones.css">
+    <link rel="stylesheet" href="herbie-estados.css">
+    <link rel="stylesheet" href="laboratorio.css">
+    <link rel="stylesheet" href="novedades.css">
+    <link rel="stylesheet" href="mensajes.css">
+
+    <script src="envolventes.js" defer></script>
+    <script src="novedades.js" defer></script>
+    <script src="adornos.js" defer></script>
+    <script src="mensajes.js" defer></script>
+    <script src="script.js" defer></script>
+
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+
+<body>
+    <main class="laboratorio">
+
+        <header class="encabezado">
+            <p class="etiqueta-laboratorio">
+                LABORATORIO DE INVESTIGACIÓN
+            </p>
+
+            <p class="estado-laboratorio">
+                SISTEMA EN ESPERA
+            </p>
+        </header>
+
+        <section class="consola" aria-label="Consola de HERBIE">
+
+            <div class="pantalla-marco">
+
+                
+            
+            <div class="pantalla" id="pantalla">
+
+                <!-- FONDO DEL APARTAMENTO -->
+                <div class="fondo-apartamento" aria-hidden="true">
+                    <div class="apartamento-pared"></div>
+                    <div class="apartamento-ventana" aria-hidden="true">
+                        <div class="ventana-cielo"></div>
+
+                        <div class="ciudad-fondo">
+                            <span class="edificio ciudad-f1"></span>
+                            <span class="edificio ciudad-f2"></span>
+                            <span class="edificio ciudad-f3"></span>
+                            <span class="edificio ciudad-f4"></span>
+                            <span class="edificio ciudad-f5"></span>
+                            <span class="edificio ciudad-f6"></span>
+                        </div>
+
+                        <div class="ciudad-principal">
+                            <span class="edificio ciudad-p1"></span>
+                            <span class="edificio ciudad-p2"></span>
+                            <span class="edificio ciudad-p3"></span>
+                            <span class="edificio ciudad-p4"></span>
+                            <span class="edificio ciudad-p5"></span>
+                            <span class="edificio ciudad-p6"></span>
+                            <span class="edificio ciudad-p7"></span>
+                        </div>
+
+                        <div class="ventana-brillo"></div>
+                    </div>
+                    <div class="apartamento-luz"></div>
+                    <div class="apartamento-vegetacion"></div>
+                    <div class="apartamento-asientos"></div>
+                    <div class="apartamento-suelo"></div>
+                </div>
+
+                <div class="logo-herbie">
+                    <span class="logo-texto">HERBIE</span>
+                    <span class="logo-subtitulo">SISTEMA DE ASISTENCIA</span>
+                </div>
+
+                <div class="escenario-herbie" id="escenario-herbie"></div>
+
+                <div class="aura-melodia" aria-hidden="true">
+                    <!-- Lado izquierdo -->
+                    <span class="nota-melodia lado-izq n1 tipo-luna">☾</span>
+                    <span class="nota-melodia lado-izq n2 tipo-corchea">♪</span>
+                    <span class="nota-melodia lado-izq n3 tipo-estrella">✦</span>
+                    <span class="nota-melodia lado-izq n4 tipo-doble">♫</span>
+
+                    <!-- Lado derecho -->
+                    <span class="nota-melodia lado-der n1 tipo-doble">♫</span>
+                    <span class="nota-melodia lado-der n2 tipo-estrella">✦</span>
+                    <span class="nota-melodia lado-der n3 tipo-corchea">♪</span>
+                    <span class="nota-melodia lado-der n4 tipo-luna">☽</span>
+                </div>
+
+                <span class="sonido-sueno" aria-hidden="true">Z</span>
+
+                <div class="mensaje-romantico" id="mensaje-romantico" aria-live="polite" hidden>
+                    <!-- Aquí aparecerá el mensaje romántico. -->
+                </div>
+
+                <p class="estado-pantalla" id="estado-pantalla">
+                    ESPERANDO ACTIVACIÓN...
+                </p>
+
+            </div>
+
+
+
+            </div>
+
+            <div class="panel-controles">
+
+                <div class="grupo-boton">
+                    <button
+                        type="button"
+                        id="boton-despertar"
+                        class="boton boton-despertar"
+                    >
+                        Despertar a HERBIE
+                    </button>
+
+                    <span class="etiqueta-boton">
+                        ACTIVACIÓN
+                    </span>
+                </div>
+
+                <div class="grupo-boton">
+                    <button
+                        type="button"
+                        id="boton-melodia"
+                        class="boton boton-melodia"
+                        disabled
+                    >
+                        Melodía
+                    </button>
+
+                    <span class="etiqueta-boton">
+                        AUDIO
+                    </span>
+                </div>
+
+                <div class="grupo-boton">
+                    <button
+                        type="button"
+                        id="boton-reaccion"
+                        class="boton boton-reaccion"
+                        disabled
+                    >
+                        ¡Sorpréndeme!
+                    </button>
+
+                    <span class="etiqueta-boton">
+                        REACCIÓN
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="panel-inferior">
+
+                <div class="control-volumen">
+                    <label for="volumen">VOLUMEN</label>
+
+                    <input
+                        type="range"
+                        id="volumen"
+                        min="0"
+                        max="100"
+                        value="60"
+                    >
+                </div>
+
+
+                <div class="placa-identificacion">
+                    <span class="placa-indicador"></span>
+                    <span>FANTASTIC LABORATORIES</span>
+                    <span class="placa-separador">/</span>
+                    <span>H-001</span>
+                </div>
+
+
+                <button
+                    type="button"
+                    id="boton-ver-mensaje"
+                    class="boton-mensaje"
+                    aria-controls="tubo-mensajes"
+                    aria-expanded="false"
+                    disabled
+                >
+                    ♥ Mensajes
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer class="pie-laboratorio">
+            <span>FANTASTIC LABORATORIES</span>
+            <span>UNIDAD HERBIE · 001</span>
+        </footer>
+
+    </main>
+
+    <!-- TUBO DE MENSAJES -->
+    <aside class="tubo" id="tubo-mensajes" aria-label="Mensajes">
+        <div class="tubo-cuerpo">
+            <div class="tubo-tapa">
+                <img src="assets/logo-4.png" alt="">
+                <span>TRANSMISIÓN</span>
+                <button type="button" class="tubo-cerrar" aria-label="Cerrar">×</button>
+            </div>
+            <div class="tubo-cristal">
+                <div class="tubo-pantalla" aria-live="polite">
+                    <p class="tubo-frase"></p>
+                    <p class="tubo-autor"></p>
+                </div>
+            </div>
+            <div class="tubo-tapa tubo-base">
+                <button type="button" class="tubo-anterior" aria-label="Frase anterior">‹</button>
+                <span class="tubo-puntos" aria-hidden="true"></span>
+                <button type="button" class="tubo-siguiente" aria-label="Frase siguiente">›</button>
+            </div>
+        </div>
+    </aside>
+</body>
+</html>

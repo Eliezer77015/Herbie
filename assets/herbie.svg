@@ -1,0 +1,684 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 320 420"
+     role="img"
+     aria-labelledby="herbie-title herbie-description">
+
+  <title id="herbie-title">HERBIE azul</title>
+  <desc id="herbie-description">
+    Robot retrofuturista blanco con cabeza hexagonal,
+    ojos mecánicos asimétricos, emblema azul del número cuatro,
+    cuello negro, pinzas mecánicas, carenados laterales y base esférica azul.
+  </desc>
+
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset=".38" stop-color="#eee6d5"/>
+      <stop offset=".75" stop-color="#d3c8b3"/>
+      <stop offset="1" stop-color="#a69a85"/>
+    </linearGradient>
+
+    <linearGradient id="shellSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b7aa91"/>
+      <stop offset=".45" stop-color="#f3ead8"/>
+      <stop offset="1" stop-color="#c2b59d"/>
+    </linearGradient>
+
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#78c8f5"/>
+      <stop offset=".38" stop-color="#2789d0"/>
+      <stop offset="1" stop-color="#124b88"/>
+    </linearGradient>
+
+    <linearGradient id="blueMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d2efff"/>
+      <stop offset=".3" stop-color="#5ab0e7"/>
+      <stop offset=".7" stop-color="#1b68ac"/>
+      <stop offset="1" stop-color="#123e70"/>
+    </linearGradient>
+
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8f0df"/>
+      <stop offset=".3" stop-color="#b9b8ad"/>
+      <stop offset=".55" stop-color="#f5efdf"/>
+      <stop offset="1" stop-color="#77796f"/>
+    </linearGradient>
+
+    <radialGradient id="reelFace" cx=".3" cy=".23" r=".85">
+      <stop offset="0" stop-color="#777c79"/>
+      <stop offset=".4" stop-color="#404844"/>
+      <stop offset=".8" stop-color="#202825"/>
+      <stop offset="1" stop-color="#111715"/>
+    </radialGradient>
+
+    <radialGradient id="hub" cx=".3" cy=".25" r=".9">
+      <stop offset="0" stop-color="#fff8e7"/>
+      <stop offset=".5" stop-color="#d1c7b3"/>
+      <stop offset="1" stop-color="#777366"/>
+    </radialGradient>
+
+    <radialGradient id="orb" cx=".28" cy=".2" r=".85">
+      <stop offset="0" stop-color="#c3edff"/>
+      <stop offset=".2" stop-color="#55b6f0"/>
+      <stop offset=".58" stop-color="#1678c3"/>
+      <stop offset=".85" stop-color="#104b86"/>
+      <stop offset="1" stop-color="#092c53"/>
+    </radialGradient>
+
+    <radialGradient id="cameraGlass" cx=".32" cy=".25" r=".8">
+      <stop offset="0" stop-color="#344750"/>
+      <stop offset=".25" stop-color="#17282f"/>
+      <stop offset=".62" stop-color="#0c151b"/>
+      <stop offset="1" stop-color="#030709"/>
+    </radialGradient>
+
+    <linearGradient id="nozzle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#17232c"/>
+      <stop offset=".25" stop-color="#526d7c"/>
+      <stop offset=".5" stop-color="#111b23"/>
+      <stop offset=".76" stop-color="#3f718e"/>
+      <stop offset="1" stop-color="#101820"/>
+    </linearGradient>
+
+    <g id="fastener">
+      <circle r="3.5" fill="#817765" stroke="#f5ead5" stroke-width="1"/>
+      <path d="M-1.5 -1 L1.5 1"
+            stroke="#eee3cf" stroke-width="1" stroke-linecap="round"/>
+    </g>
+
+    <g id="tape-reel">
+      <circle r="30" fill="#454943" stroke="#77786f" stroke-width="2"/>
+      <circle r="27" fill="url(#metal)" stroke="#77786f" stroke-width="1.2"/>
+      <circle r="24" fill="#252c29" stroke="#eee5d0" stroke-width="1"/>
+      <circle r="21" fill="url(#reelFace)" stroke="#111715" stroke-width="1.5"/>
+
+      <g stroke="#b9b9ad" stroke-width="1.1" opacity=".9">
+        <path d="M0 -20 V-17 M0 20 V17"/>
+        <path d="M20 0 H17 M-20 0 H-17"/>
+        <path d="M14 -14 L12 -12 M-14 -14 L-12 -12"/>
+        <path d="M14 14 L12 12 M-14 14 L-12 12"/>
+      </g>
+
+      <g fill="#101614" stroke="#929388" stroke-width="1.2">
+        <circle cx="0" cy="-10" r="4.8"/>
+        <circle cx="-8.7" cy="5" r="4.8"/>
+        <circle cx="8.7" cy="5" r="4.8"/>
+      </g>
+
+      <circle r="8" fill="#343a35" stroke="#d5cbb6" stroke-width="1.5"/>
+      <circle r="5.2" fill="url(#hub)" stroke="#5f6159" stroke-width="1"/>
+      <circle r="2.2" fill="#3b403a"/>
+
+      <path d="M-18 -13 A23 23 0 0 1 13 -18"
+            fill="none" stroke="#fff" stroke-width="1.6"
+            opacity=".3" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- Sombra -->
+  <ellipse cx="160" cy="393" rx="73" ry="10"
+           fill="#302a22" opacity=".2"/>
+
+  <!-- Cuello original -->
+  <g id="cuello">
+    <path d="M143 180 V198 Q160 204 177 198 V180"
+          fill="#171b1c" stroke="#090d0e" stroke-width="2.5"/>
+    <path d="M148 183 V197 M154 184 V199"
+          stroke="#525b5b" stroke-width="2" opacity=".8"/>
+    <path d="M143 181 Q160 186 177 181"
+          fill="none" stroke="#929a95" stroke-width="2"/>
+    <path d="M143 197 Q160 203 177 197"
+          fill="none" stroke="#050809" stroke-width="2"/>
+  </g>
+
+  <!-- CABEZA -->
+  <g id="cabeza">
+
+    <path id="carcasa-cabeza"
+          d="M96 44 L224 44
+             Q238 44 245 57 L263 91
+             Q268 103 264 119 L248 150
+             L221 172 Q214 181 202 183
+             L118 183 Q106 181 99 172
+             L72 150 L56 119 Q52 103 57 91
+             L75 57 Q82 44 96 44 Z"
+          fill="url(#shell)"
+          stroke="#746b5b"
+          stroke-width="3.5"
+          stroke-linejoin="round"/>
+
+    <!-- Relieve azul de la coronilla -->
+    <g id="relieve-azul-superior">
+      <path d="M96 45 Q96 41 105 40
+               Q132 37 160 37 Q188 37 215 40
+               Q224 41 224 45 L224 48
+               Q160 51 96 48 Z"
+            fill="url(#blue)"
+            stroke="#174c78"
+            stroke-width="1.8"
+            stroke-linejoin="round"/>
+      <path d="M105 41 Q132 38.5 160 38.5 Q188 38.5 215 41"
+            fill="none" stroke="#e3f6ff"
+            stroke-width="1.5" opacity=".9"
+            stroke-linecap="round"/>
+    </g>
+
+    <path d="M91 51 L224 51 Q236 51 241 62"
+          fill="none" stroke="#fffdf5"
+          stroke-width="2" opacity=".75"
+          stroke-linecap="round"/>
+
+    <path id="bisel-cabeza"
+          d="M101 59 L219 59 Q230 59 235 70
+             L249 97 Q253 108 249 120 L235 147
+             L214 165 Q208 171 199 172 L121 172
+             Q112 171 106 165 L85 147 L71 120
+             Q67 108 71 97 L85 70 Q90 59 101 59 Z"
+          fill="url(#shellSide)"
+          stroke="#a49c8c"
+          stroke-width="2.3"
+          stroke-linejoin="round"/>
+
+    <path d="M101 63 L219 63 Q227 63 231 73
+             L245 99 Q248 109 244 119 L231 144
+             L211 161 Q205 167 198 168 L122 168
+             Q114 167 108 161 L88 144 L75 119
+             Q72 109 75 99 L89 73 Q93 63 101 63 Z"
+          fill="none" stroke="#d9d0bf"
+          stroke-width="1.2" opacity=".85"/>
+
+    <path id="visor"
+          d="M106 70 L214 70 Q224 70 229 80
+             L241 103 Q245 112 241 122 L228 143
+             L208 158 Q203 163 196 163 L124 163
+             Q117 163 112 158 L92 143 L79 122
+             Q75 112 79 103 L91 80 Q96 70 106 70 Z"
+          fill="#1d2120"
+          stroke="#d0c6b0"
+          stroke-width="1.8"
+          stroke-linejoin="round"/>
+
+    <!-- Línea azul superior del rostro -->
+    <g id="linea-azul-facial">
+      <path d="M108 76 Q160 68 212 76"
+            fill="none" stroke="#174c78"
+            stroke-width="5" stroke-linecap="round"/>
+      <path d="M109 75 Q160 68.5 211 75"
+            fill="none" stroke="url(#blueMetal)"
+            stroke-width="3" stroke-linecap="round"/>
+      <path d="M117 74 Q160 69.5 203 74"
+            fill="none" stroke="#d9f3ff"
+            stroke-width=".8" opacity=".8"
+            stroke-linecap="round"/>
+    </g>
+
+    <!-- Biseles azules laterales -->
+    <g id="panel-azul-visor">
+      <path d="M102 78 Q97 80 94 86
+               L83 105 Q81 110 84 115
+               L89 120 L96 108 L105 88 L109 81 Z"
+            fill="url(#blueMetal)"
+            stroke="#174c78" stroke-width="1.2"
+            stroke-linejoin="round"/>
+      <path d="M101 81 L94 93 L87 107"
+            fill="none" stroke="#e0f5ff"
+            stroke-width="1.1" opacity=".7"
+            stroke-linecap="round"/>
+
+      <path d="M218 78 Q223 80 226 86
+               L237 105 Q239 110 236 115
+               L231 120 L224 108 L215 88 L211 81 Z"
+            fill="url(#blueMetal)"
+            stroke="#174c78" stroke-width="1.2"
+            stroke-linejoin="round"/>
+      <path d="M219 81 L226 93 L233 107"
+            fill="none" stroke="#e0f5ff"
+            stroke-width="1.1" opacity=".7"
+            stroke-linecap="round"/>
+    </g>
+
+    <use href="#fastener" x="78" y="62"/>
+    <use href="#fastener" x="242" y="62"/>
+
+    <!-- OJO IZQUIERDO -->
+    <g id="ojo-lente" transform="translate(126 105)">
+      <circle r="24.5" fill="url(#shell)"
+              stroke="#a69a85" stroke-width=".9"/>
+      <circle r="22.5" fill="url(#metal)"
+              stroke="#5e655f" stroke-width="1.2"/>
+      <circle r="19.5" fill="#5a625f"
+              stroke="#c7c5b8" stroke-width=".8"/>
+      <circle r="17.5" fill="#161e22"
+              stroke="#343e43" stroke-width="1.2"/>
+      <circle r="15.3" fill="url(#cameraGlass)"
+              stroke="#71828a" stroke-width=".8"/>
+      <circle r="9.5" fill="#05090c"
+              stroke="#293a43" stroke-width="1"/>
+      <circle r="6.2" fill="#0b1720"/>
+
+      <path d="M-10 -9 A13 13 0 0 1 1 -13"
+            fill="none" stroke="#bfeaff"
+            stroke-width="1.2" opacity=".65"
+            stroke-linecap="round"/>
+      <ellipse cx="-5.5" cy="-6" rx="2.8" ry="1.4"
+               fill="#e8f8ff" opacity=".55"
+               transform="rotate(-38 -5.5 -6)"/>
+      <circle cx="7" cy="4.5" r="1"
+              fill="#83c9ee" opacity=".6"/>
+      <path d="M-17 5 A18 18 0 0 0 -7 16"
+            fill="none" stroke="#d5e0df"
+            stroke-width=".8" opacity=".55"
+            stroke-linecap="round"/>
+    </g>
+
+
+<!-- OJO DERECHO -->
+<g id="ojo-carrete" transform="translate(194 105)">
+  <!-- Carcasa exterior fija -->
+  <circle r="24.5" fill="#eee6d5"
+          stroke="#b7aa91" stroke-width="1.5"/>
+  <circle r="21.5" fill="url(#shell)"
+          stroke="#c2b59d" stroke-width="1"/>
+
+  <!-- Mecanismo interior giratorio -->
+  <g id="carrete-interior">
+    <circle r="18" fill="#eee6d5"
+            stroke="#c2b59d" stroke-width="1"/>
+
+    <g fill="#111513" stroke="#77796f"
+       stroke-width=".7" stroke-linejoin="round">
+      <path d="M-4.8 -12.5 L4.8 -12.5
+               L4 -4.5 L-4 -4.5 Z"/>
+      <path d="M-14.5 6 L-10.5 0
+               L-3.5 4.5 L-7.5 12
+               L-12 10 Z"/>
+      <path d="M14.5 6 L10.5 0
+               L3.5 4.5 L7.5 12
+               L12 10 Z"/>
+    </g>
+
+    <circle r="5.3" fill="#111513"
+            stroke="#b7aa91" stroke-width=".9"/>
+    <circle r="1.8" fill="#303733"/>
+  </g>
+
+  <!-- Reflejo fijo de la carcasa -->
+  <path d="M-15 -13 A20 20 0 0 1 4 -19"
+        fill="none" stroke="#fff"
+        stroke-width="1.4" opacity=".75"
+        stroke-linecap="round"/>
+</g>
+
+
+    <!-- Boca -->
+    <g id="boca-aros">
+      <g>
+        <circle cx="133" cy="144" r="7.1"
+                fill="url(#metal)" stroke="#a8a99f" stroke-width=".55"/>
+        <circle cx="133" cy="144" r="5.5"
+                fill="#080b0c" stroke="#4b514d" stroke-width=".45"/>
+      </g>
+      <g>
+        <circle cx="187" cy="144" r="7.1"
+                fill="url(#metal)" stroke="#a8a99f" stroke-width=".55"/>
+        <circle cx="187" cy="144" r="5.5"
+                fill="#080b0c" stroke="#4b514d" stroke-width=".45"/>
+      </g>
+
+        <!-- Círculo pequeño central izquierdo -->
+        <g id="boca-centro-izquierdo">
+        <circle cx="152" cy="145" r="5.9"
+                fill="url(#metal)" stroke="#a8a99f" stroke-width=".5"/>
+        <circle cx="152" cy="145" r="4.6"
+                fill="#080b0c" stroke="#4b514d" stroke-width=".4"/>
+        </g>
+
+        <!-- Círculo pequeño central derecho -->
+        <g id="boca-centro-derecho">
+        <circle cx="168" cy="145" r="5.9"
+                fill="url(#metal)" stroke="#a8a99f" stroke-width=".5"/>
+        <circle cx="168" cy="145" r="4.6"
+                fill="#080b0c" stroke="#4b514d" stroke-width=".4"/>
+        </g>
+
+
+      <circle cx="143" cy="135" r="3.2"
+              fill="url(#metal)" stroke="#77796f" stroke-width=".6"/>
+      <circle cx="177" cy="135" r="3.2"
+              fill="url(#metal)" stroke="#77796f" stroke-width=".6"/>
+      <path d="M141.5 133.8 Q143 132.8 144.4 134
+             M175.5 133.8 Q177 132.8 178.4 134"
+            fill="none" stroke="#fff"
+            stroke-width=".7" stroke-linecap="round"/>
+    </g>
+  </g>
+
+<!-- CUERPO COMPLETO -->
+<g id="cuerpo-completo">
+
+  <!-- BASE ESFÉRICA -->
+  <g id="base-esferica">
+    <circle cx="160" cy="366" r="24"
+            fill="#0d3154" opacity=".3"/>
+    <circle cx="160" cy="365" r="24"
+            fill="url(#orb)" stroke="#123f6a" stroke-width="2.5"/>
+    <ellipse cx="151" cy="354" rx="8" ry="3.5"
+             fill="#e2f7ff" opacity=".65"
+             transform="rotate(-28 151 354)"/>
+    <path d="M143 360 Q139 368 145 376"
+          fill="none" stroke="#b3e7ff"
+          stroke-width="1.8" opacity=".6"
+          stroke-linecap="round"/>
+    <circle cx="160" cy="365" r="6"
+            fill="#174b77" stroke="#8bd4ff" stroke-width="1.5"/>
+    <circle cx="160" cy="365" r="2" fill="#e6f7ff"/>
+    </g>
+
+  <!-- Falda inferior delante de la esfera -->
+  <g id="falda-inferior">
+    <path d="M116 329
+             Q160 340 204 329
+             L199 347
+             Q160 358 121 347 Z"
+          fill="url(#shellSide)" stroke="#756c5c"
+          stroke-width="2.5" stroke-linejoin="round"/>
+
+    <path d="M123 343 Q160 352 197 343"
+          fill="none" stroke="url(#blue)"
+          stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+<!-- TORSO -->
+<g id="cuerpo">
+    <path d="M112 198
+             Q110 193 124 193 H196
+             Q210 193 208 207
+             L218 315
+             Q220 332 205 336
+             H115 Q100 332 102 315 Z"
+          fill="url(#shell)"
+          stroke="#706858" stroke-width="3.5"
+          stroke-linejoin="round"/>
+
+    <!-- Paneles laterales superiores bajados 10 unidades -->
+    <path d="M112 219 L122 217 L120 327 L108 332 Z"
+          fill="#c7b99f" stroke="#94866e" stroke-width="1.2"/>
+    <path d="M208 219 L198 217 L200 327 L212 332 Z"
+          fill="#c7b99f" stroke="#94866e" stroke-width="1.2"/>
+
+    <!-- Panel central del pecho -->
+    <rect x="126" y="211" width="68" height="91" rx="9"
+          fill="#ddd2bc" stroke="#a1957c" stroke-width="2"/>
+
+    <!-- Emblema inspirado en los Cuatro Fantásticos -->
+    <g id="emblema-fantastic-four">
+      <circle cx="160" cy="252" r="28"
+              fill="url(#blue)" stroke="#174c78" stroke-width="2.5"/>
+      <circle cx="160" cy="252" r="23"
+              fill="none" stroke="#c9edff" stroke-width="1.4" opacity=".9"/>
+      <path d="M145 242
+               L162 233
+               L162 247
+               L174 247
+               L174 255
+               L162 255
+               L162 271
+               L153 271
+               L153 255
+               L145 255 Z"
+            fill="#fff8e8" stroke="#e0f3ff"
+            stroke-width=".7" stroke-linejoin="round"/>
+      <path d="M142 238 Q150 231 158 229"
+            fill="none" stroke="#fff" stroke-width="1.6"
+            opacity=".55" stroke-linecap="round"/>
+    </g>
+
+    <!-- Indicadores -->
+    <g id="indicadores">
+      <circle cx="143" cy="286" r="3"
+              fill="#277fbd" stroke="#d6efff" stroke-width=".45"/>
+      <circle cx="153" cy="286" r="3"
+              fill="#7bbce4" stroke="#d6efff" stroke-width=".45"/>
+      <circle cx="163" cy="286" r="3"
+              fill="#d6c6a8" stroke="#8b806d" stroke-width=".45"/>
+      <circle cx="173" cy="286" r="3"
+              fill="#277fbd" stroke="#d6efff" stroke-width=".45"/>
+    </g>
+
+    <!-- Sección central azul inferior -->
+    <g id="panel-azul-inferior">
+      <path d="M132 294
+               Q160 298 188 294
+               L194 328
+               Q160 334 126 328 Z"
+            fill="url(#blue)" stroke="#174c78"
+            stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M137 299 Q160 302 183 299"
+            fill="none" stroke="#bce9ff"
+            stroke-width="1.1" opacity=".8" stroke-linecap="round"/>
+      <path d="M160 304 V326"
+            fill="none" stroke="#0d467b"
+            stroke-width="1" opacity=".7"/>
+    </g>
+
+    <!-- Carenado lateral izquierdo: bajado 6 unidades -->
+    <g id="carenado-izquierdo" transform="translate(0 25)">
+      <path d="M105 286
+               Q101 281 101 274
+               L101 248
+               Q101 240 106 235
+               Q111 231 116 237
+               L120 246
+               L119 303
+               Q118 311 113 315
+               L108 314
+               Q103 310 104 303 Z"
+            fill="url(#shell)" stroke="#8d816d"
+            stroke-width="1.8" stroke-linejoin="round"/>
+
+      <path d="M106 245 Q109 239 113 242"
+            fill="none" stroke="#fffdf5"
+            stroke-width="1.3" opacity=".8" stroke-linecap="round"/>
+
+      <!-- Ranuras de ventilación -->
+      <g fill="#625f55" stroke="#e8dfcd" stroke-width=".35">
+        <rect x="103.5" y="257" width="8.5" height="2.1" rx="1"/>
+        <rect x="103.5" y="263" width="8.5" height="2.1" rx="1"/>
+        <rect x="103.5" y="269" width="8.5" height="2.1" rx="1"/>
+      </g>
+
+      <!-- Collar metálico -->
+      <path d="M104 297
+               Q111 300 119 296
+               L119 304
+               Q112 309 105 305 Z"
+            fill="url(#metal)" stroke="#696b65"
+            stroke-width="1.2" stroke-linejoin="round"/>
+
+      <!-- Punta oscura -->
+      <path d="M105 304
+               Q112 309 119 303
+               L118 319
+               Q112 326 106 319 Z"
+            fill="url(#nozzle)" stroke="#243e50"
+            stroke-width="1.3" stroke-linejoin="round"/>
+
+      <path d="M108 308 L108 317"
+            fill="none" stroke="#b8e8ff"
+            stroke-width="1.2" opacity=".8" stroke-linecap="round"/>
+      <path d="M115 307 L115 316"
+            fill="none" stroke="#75bce8"
+            stroke-width="1" opacity=".7" stroke-linecap="round"/>
+      <path d="M106 321 Q112 326 118 320"
+            fill="none" stroke="#101820" stroke-width="1.2"/>
+    </g>
+
+    <!-- Carenado lateral derecho: bajado 6 unidades -->
+    <g id="carenado-derecho" transform="translate(0 25)">
+      <path d="M215 286
+               Q219 281 219 274
+               L219 248
+               Q219 240 214 235
+               Q209 231 204 237
+               L200 246
+               L201 303
+               Q202 311 207 315
+               L212 314
+               Q217 310 216 303 Z"
+            fill="url(#shell)" stroke="#8d816d"
+            stroke-width="1.8" stroke-linejoin="round"/>
+
+      <path d="M214 245 Q211 239 207 242"
+            fill="none" stroke="#fffdf5"
+            stroke-width="1.3" opacity=".8" stroke-linecap="round"/>
+
+      <!-- Ranuras de ventilación -->
+      <g fill="#625f55" stroke="#e8dfcd" stroke-width=".35">
+        <rect x="208" y="257" width="8.5" height="2.1" rx="1"/>
+        <rect x="208" y="263" width="8.5" height="2.1" rx="1"/>
+        <rect x="208" y="269" width="8.5" height="2.1" rx="1"/>
+      </g>
+
+      <!-- Collar metálico -->
+      <path d="M201 296
+               Q209 300 216 297
+               L215 305
+               Q208 309 201 304 Z"
+            fill="url(#metal)" stroke="#696b65"
+            stroke-width="1.2" stroke-linejoin="round"/>
+
+      <!-- Punta oscura -->
+      <path d="M201 303
+               Q208 309 215 304
+               L214 319
+               Q208 326 202 319 Z"
+            fill="url(#nozzle)" stroke="#243e50"
+            stroke-width="1.3" stroke-linejoin="round"/>
+
+      <path d="M204 307 L204 316"
+            fill="none" stroke="#b8e8ff"
+            stroke-width="1.2" opacity=".8" stroke-linecap="round"/>
+      <path d="M211 307 L211 316"
+            fill="none" stroke="#75bce8"
+            stroke-width="1" opacity=".7" stroke-linecap="round"/>
+      <path d="M202 321 Q208 326 214 320"
+            fill="none" stroke="#101820" stroke-width="1.2"/>
+    </g>
+
+    <!-- Banda azul inferior del torso eliminada -->
+
+    <use href="#fastener" x="136" y="205"/>
+    <use href="#fastener" x="184" y="205"/>
+  </g>
+
+  <!-- Brazo izquierdo articulado con pinza mecánica -->
+  <g id="brazo-izquierdo">
+    <path d="M112 208 L93 220"
+          stroke="#766e5d" stroke-width="20" stroke-linecap="round"/>
+    <path d="M112 208 L93 220"
+          stroke="url(#shell)" stroke-width="15" stroke-linecap="round"/>
+
+    <circle cx="91" cy="222" r="11"
+            fill="url(#metal)" stroke="#655e51" stroke-width="2.3"/>
+    <circle cx="91" cy="222" r="4.5"
+            fill="url(#blue)" stroke="#e3f4ff" stroke-width="1"/>
+
+    <path d="M85 231 L76 250"
+          stroke="#776e5d" stroke-width="16" stroke-linecap="round"/>
+    <path d="M85 231 L76 250"
+          stroke="url(#shell)" stroke-width="11" stroke-linecap="round"/>
+
+    <circle cx="74" cy="254" r="9"
+            fill="url(#shell)" stroke="#706858" stroke-width="2.3"/>
+
+    <!-- Pinza: reflejo exacto de la derecha -->
+    <g transform="translate(320 0) scale(-1 1)">
+    <path d="M242 260 L254 258 L257 265 L245 267 Z"
+          fill="url(#blue)" stroke="#174c78"
+          stroke-width="1.5" stroke-linejoin="round"/>
+
+    <path d="M246 268 L250 278 L257 280
+             Q262 279 262 275 L260 269
+             Q257 264 252 266 Z"
+          fill="url(#shell)" stroke="#706858"
+          stroke-width="1.8" stroke-linejoin="round"/>
+
+    <path d="M250 277 L249 284
+             Q248 288 251 289 Q254 289 254 285
+             L255 277"
+          fill="url(#metal)" stroke="#706858"
+          stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <path d="M259 276 L266 282
+             Q269 285 266 287 Q264 289 261 286
+             L254 279"
+          fill="url(#metal)" stroke="#706858"
+          stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <circle cx="253" cy="272" r="2"
+            fill="url(#blue)" stroke="#174c78" stroke-width=".7"/>
+    </g>
+  </g>
+
+  <!-- Brazo derecho articulado con pinza mecánica -->
+  <g id="brazo-derecho">
+    <path d="M208 208 L227 220"
+          stroke="#766e5d" stroke-width="20" stroke-linecap="round"/>
+    <path d="M208 208 L227 220"
+          stroke="url(#shell)" stroke-width="15" stroke-linecap="round"/>
+
+    <circle cx="229" cy="222" r="11"
+            fill="url(#metal)" stroke="#655e51" stroke-width="2.3"/>
+    <circle cx="229" cy="222" r="4.5"
+            fill="url(#blue)" stroke="#e3f4ff" stroke-width="1"/>
+
+    <path d="M235 231 L244 250"
+          stroke="#776e5d" stroke-width="16" stroke-linecap="round"/>
+    <path d="M235 231 L244 250"
+          stroke="url(#shell)" stroke-width="11" stroke-linecap="round"/>
+
+    <circle cx="246" cy="254" r="9"
+            fill="url(#shell)" stroke="#706858" stroke-width="2.3"/>
+
+    <path d="M242 260 L254 258 L257 265 L245 267 Z"
+          fill="url(#blue)" stroke="#174c78"
+          stroke-width="1.5" stroke-linejoin="round"/>
+
+    <path d="M246 268 L250 278 L257 280
+             Q262 279 262 275 L260 269
+             Q257 264 252 266 Z"
+          fill="url(#shell)" stroke="#706858"
+          stroke-width="1.8" stroke-linejoin="round"/>
+
+    <path d="M250 277 L249 284
+             Q248 288 251 289 Q254 289 254 285
+             L255 277"
+          fill="url(#metal)" stroke="#706858"
+          stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <path d="M259 276 L266 282
+             Q269 285 266 287 Q264 289 261 286
+             L254 279"
+          fill="url(#metal)" stroke="#706858"
+          stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <circle cx="253" cy="272" r="2"
+            fill="url(#blue)" stroke="#174c78" stroke-width=".7"/>
+  </g>
+
+  <!-- Reflejos finales -->
+  <g id="reflejos" fill="none" stroke="#fff"
+     stroke-linecap="round" opacity=".38">
+    <path d="M83 94 Q78 115 82 143" stroke-width="3"/>
+    <path d="M112 202 Q160 196 207 202" stroke-width="2"/>
+    <path d="M113 215 L117 305" stroke-width="2"/>
+  </g>
+
+  </g>
+
+</svg>

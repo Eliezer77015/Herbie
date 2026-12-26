@@ -1,0 +1,523 @@
+/* ==========================
+   11. ENTRADA DE HERBIE
+   ========================== */
+
+.herbie-svg {
+    opacity: 0;
+    transform: translateX(-180px);
+    transition:
+        transform 1.4s ease-out,
+        opacity 0.8s ease-out;
+}
+
+.herbie-svg.herbie-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+
+/* ==========================
+   12. MOVIMIENTO DE CABEZA
+   ========================== */
+
+#cabeza {
+    transform-box: view-box;
+    transform-origin: 160px 145px;
+}
+
+#cabeza.herbie-mirar {
+    animation: herbie-mirar 10s ease-in-out infinite;
+}
+
+@keyframes herbie-mirar {
+    0%, 8%, 100% {
+        transform: rotate(0deg);
+    }
+
+    2% {
+        transform: rotate(-3deg);
+    }
+
+    5% {
+        transform: rotate(3deg);
+    }
+
+    30% {
+        transform: rotate(0deg);
+    }
+
+    34% {
+        transform: rotate(-7deg);
+    }
+
+    38% {
+        transform: rotate(-5deg);
+    }
+
+    42% {
+        transform: rotate(2deg);
+    }
+
+    46%, 70% {
+        transform: rotate(0deg);
+    }
+
+    74% {
+        transform: rotate(3deg);
+    }
+
+    78% {
+        transform: rotate(-2deg);
+    }
+}
+
+#cabeza.herbie-curioso {
+    animation: herbie-curiosidad 1.4s ease-in-out;
+}
+
+@keyframes herbie-curiosidad {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    30% {
+        transform: rotate(-7deg);
+    }
+
+    60% {
+        transform: rotate(-5deg);
+    }
+
+    80% {
+        transform: rotate(2deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #cabeza.herbie-mirar,
+    #cabeza.herbie-curioso {
+        animation: none;
+    }
+}
+
+
+
+/* ==========================
+   13. FLOTACIÓN DE HERBIE
+   ========================== */
+
+.herbie-svg.herbie-flotando {
+    animation: herbie-flotar 3s ease-in-out 1.4s infinite;
+}
+
+@keyframes herbie-flotar {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .herbie-svg.herbie-flotando {
+        animation: none;
+    }
+}
+
+
+/* ==========================
+   14. REACCIONES DE HERBIE
+   ========================== */
+
+/* Sorpresa: pequeño impulso hacia arriba */
+.herbie-svg.reaccion-sorpresa #cabeza {
+    animation: reaccion-sorpresa 650ms ease-in-out;
+}
+
+@keyframes reaccion-sorpresa {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    35% {
+        translate: 0 -10px;
+    }
+
+    65% {
+        translate: 0 2px;
+    }
+}
+
+/* Alegría: movimiento expresivo de la cabeza */
+.herbie-svg.reaccion-alegria #cabeza {
+    animation: reaccion-alegria 800ms ease-in-out;
+}
+
+@keyframes reaccion-alegria {
+    0%, 100% {
+        rotate: 0deg;
+    }
+
+    25% {
+        rotate: -6deg;
+    }
+
+    50% {
+        rotate: 5deg;
+    }
+
+    75% {
+        rotate: -3deg;
+    }
+}
+
+/* Curiosidad: brazo levantado que saluda */
+
+.herbie-svg.reaccion-curiosidad #brazo-derecho {
+    transform-box: view-box;
+    transform-origin: 208px 208px;
+    animation: reaccion-curiosidad 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+
+
+@keyframes reaccion-curiosidad {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    20% {
+        transform: rotate(-35deg);
+    }
+
+    35% {
+        transform: rotate(-45deg);
+    }
+
+    50% {
+        transform: rotate(-30deg);
+    }
+
+    65% {
+        transform: rotate(-45deg);
+    }
+
+    80% {
+        transform: rotate(-25deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+    .herbie-svg.reaccion-sorpresa #cabeza,
+    .herbie-svg.reaccion-alegria #cabeza,
+    .herbie-svg.reaccion-curiosidad #brazo-derecho {
+        animation: none;
+    }
+}
+
+
+/* Movimientos mecánicos del ojo de HERBIE */
+#carrete-interior {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* Giro breve y rápido */
+#carrete-interior.carrete-girando {
+    animation: giro-mecanico 0.55s
+               cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes giro-mecanico {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    65% {
+        transform: rotate(300deg);
+    }
+
+    82% {
+        transform: rotate(345deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #carrete-interior.carrete-girando {
+        animation: none;
+    }
+}
+
+
+/* ==========================
+   BALANCEO DE CAMPANA
+   ========================== */
+
+/* Balanceo general suave del cuerpo */
+#cuerpo-completo {
+    transform-box: view-box;
+    transform-origin: 160px 195px;
+}
+
+.herbie-bailando #cuerpo-completo {
+    animation: balanceo-general 1.2s ease-in-out;
+}
+
+@keyframes balanceo-general {
+    0%, 100% { transform: rotate(0deg); }
+    25%      { transform: rotate(-1.5deg); }
+    50%      { transform: rotate(1.5deg); }
+    75%      { transform: rotate(-1deg); }
+}
+
+/* Movimiento adicional de la zona inferior */
+.herbie-bailando #base-esferica {
+    transform-box: view-box;
+    transform-origin: 160px 340px;
+    animation: balanceo-esfera 1.2s ease-in-out;
+}
+
+.herbie-bailando #falda-inferior {
+    transform-box: view-box;
+    transform-origin: 160px 329px;
+    animation: balanceo-falda 1.2s ease-in-out;
+}
+
+@keyframes balanceo-esfera {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25%      { transform: translateX(-3px) rotate(-2deg); }
+    50%      { transform: translateX(3px) rotate(2deg); }
+    75%      { transform: translateX(-2px) rotate(-1.5deg); }
+}
+
+@keyframes balanceo-falda {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25%      { transform: translateX(-2px) rotate(-1.5deg); }
+    50%      { transform: translateX(2px) rotate(1.5deg); }
+    75%      { transform: translateX(-1px) rotate(-1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .herbie-bailando #cuerpo-completo,
+    .herbie-bailando #base-esferica,
+    .herbie-bailando #falda-inferior {
+        animation: none;
+    }
+}
+
+/* HERBIE pone una expresión triste */
+#boca-centro-izquierdo,
+#boca-centro-derecho {
+    transform-box: view-box;
+    transform-origin: center;
+}
+
+#boca-centro-izquierdo.herbie-triste,
+#boca-centro-derecho.herbie-triste {
+    animation: boca-triste 2s ease-in-out forwards;
+}
+
+@keyframes boca-triste {
+    0%, 15% {
+        transform: translateY(0);
+    }
+
+    35%, 80% {
+        transform: translateY(-4px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* HERBIE levanta ambos brazos cuando tocan su emblema */
+.herbie-svg.brazos-saludo #brazo-izquierdo {
+    transform-box: view-box;
+    transform-origin: 112px 208px;
+    animation: brazo-izquierdo-saludo 2s ease-in-out;
+}
+
+.herbie-svg.brazos-saludo #brazo-derecho {
+    transform-box: view-box;
+    transform-origin: 208px 208px;
+    animation: brazo-derecho-saludo 2s ease-in-out;
+}
+
+
+@keyframes brazo-izquierdo-saludo {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    20% {
+        transform: rotate(30deg);
+    }
+
+    35%, 48%, 61% {
+        transform: rotate(23deg);
+    }
+
+    41%, 54%, 67% {
+        transform: rotate(34deg);
+    }
+
+    80% {
+        transform: rotate(30deg);
+    }
+}
+
+@keyframes brazo-derecho-saludo {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+
+    20% {
+        transform: rotate(-30deg);
+    }
+
+    35%, 48%, 61% {
+        transform: rotate(-23deg);
+    }
+
+    41%, 54%, 67% {
+        transform: rotate(-34deg);
+    }
+
+    80% {
+        transform: rotate(-30deg);
+    }
+}
+/* ---------- AURA DE CANCIÓN DE CUNA (LUMINOSA, SIN BORDE OSCURO) ---------- */
+
+.aura-melodia {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 14;
+}
+
+.pantalla.herbie-cantando:not(.herbie-reposo) .aura-melodia {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Corte limpio e inmediato al entrar en reposo */
+.pantalla.herbie-reposo .aura-melodia,
+.pantalla.herbie-reposo .nota-melodia {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    animation: none !important;
+}
+
+.nota-melodia {
+    position: absolute;
+    top: 36%;
+    width: clamp(24px, 3.6vw, 40px);
+    height: clamp(24px, 3.6vw, 40px);
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    opacity: 0;
+    user-select: none;
+    /* Halo suave de cristal/luz para separar del ventanal sin oscurecer */
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(219, 239, 255, 0.28) 58%,
+        rgba(219, 239, 255, 0) 78%
+    );
+    box-shadow: 0 0 14px rgba(255, 248, 224, 0.65);
+    backdrop-filter: blur(1px);
+    will-change: transform, opacity;
+}
+
+/* Colores luminosos tipo esmalte retrofuturista */
+.nota-melodia.tipo-luna {
+    color: #e6a82e;
+    text-shadow: 0 0 6px rgba(255, 235, 165, 0.9);
+}
+
+.nota-melodia.tipo-corchea,
+.nota-melodia.tipo-doble {
+    color: #3a7ca5;
+    text-shadow: 0 0 6px rgba(225, 244, 255, 0.95);
+}
+
+.nota-melodia.tipo-estrella {
+    width: clamp(18px, 2.6vw, 30px);
+    height: clamp(18px, 2.6vw, 30px);
+    color: #6b5ca5;
+    text-shadow: 0 0 6px rgba(247, 244, 255, 0.95);
+}
+
+/* Posiciones alrededor de la cabeza de HERBIE */
+.pantalla.herbie-cantando:not(.herbie-reposo) .nota-melodia.lado-izq.n1 { left: 31%; top: 32%; animation: brote-izq 3.4s ease-in-out 0.0s infinite; }
+.pantalla.herbie-cantando:not(.herbie-reposo) .nota-melodia.lado-izq.n2 { left: 26%; top: 44%; animation: brote-izq 3.8s ease-in-out 0.9s infinite; }
+.pantalla.herbie-cantando:not(.herbie-reposo) .nota-melodia.lado-izq.n3 { left: 35%; top: 22%; animation: brote-izq 3.1s ease-in-out 1.7s infinite; }
+.pantalla.herbie-cantando:not(.herbie-reposo) .nota-melodia.lado-izq.n4 { left: 22%; top: 30%; animation: brote-izq 4.0s ease-in-out 2.5s infinite; }
+
+.pantalla.herbie-cantando:not(.herbie-reposo) .nota-melodia.lado-der.n1 { right: 31%; top: 32%; animation: brote-der 3.5s ease-in-out 0.4s infinite; }
+.pantalla.herbie-cantando:not(.herbie-reposo) .nota-melodia.lado-der.n2 { right: 26%; top: 44%; animation: brote-der 3.9s ease-in-out 1.2s infinite; }
+.pantalla.herbie-cantando:not(.herbie-reposo) .nota-melodia.lado-der.n3 { right: 35%; top: 22%; animation: brote-der 3.2s ease-in-out 2.0s infinite; }
+.pantalla.herbie-cantando:not(.herbie-reposo) .nota-melodia.lado-der.n4 { right: 22%; top: 30%; animation: brote-der 4.1s ease-in-out 2.8s infinite; }
+
+@keyframes brote-izq {
+    0% {
+        opacity: 0;
+        transform: translate(8px, 6px) scale(0.6) rotate(-8deg);
+    }
+    22% {
+        opacity: 0.96;
+        transform: translate(-8px, -6px) scale(1.04) rotate(-12deg);
+    }
+    65% {
+        opacity: 0.72;
+        transform: translate(-24px, -22px) scale(0.95) rotate(-4deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-36px, -34px) scale(0.6) rotate(6deg);
+    }
+}
+
+@keyframes brote-der {
+    0% {
+        opacity: 0;
+        transform: translate(-8px, 6px) scale(0.6) rotate(8deg);
+    }
+    22% {
+        opacity: 0.96;
+        transform: translate(8px, -6px) scale(1.04) rotate(12deg);
+    }
+    65% {
+        opacity: 0.72;
+        transform: translate(24px, -22px) scale(0.95) rotate(4deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(36px, -34px) scale(0.6) rotate(-6deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pantalla.herbie-cantando:not(.herbie-reposo) .nota-melodia {
+        animation: none;
+        opacity: 0.85;
+    }
+}

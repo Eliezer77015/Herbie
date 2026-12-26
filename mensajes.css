@@ -1,0 +1,248 @@
+/* =====================================================
+   TUBO DE MENSAJES
+   Pantallas anchas: sale al lado de la consola.
+   Pantallas estrechas: sale debajo, sin tapar nada.
+   ===================================================== */
+
+.boton-mensaje:disabled { opacity: .5; cursor: not-allowed; }
+
+.tubo {
+    --tono: #3aa7d8;
+    width: 0; flex-shrink: 0;
+    overflow: hidden; visibility: hidden;
+    transition: width .7s ease, margin .7s ease, visibility 0s .7s;
+}
+.tubo.abierto {
+    width: 260px; margin-left: 22px;
+    visibility: visible;
+    transition: width .7s ease, margin .7s ease;
+}
+.tubo-cuerpo {
+    width: 260px; padding: 4px;
+    transform: translateY(60px); opacity: 0;
+    transition: transform .7s cubic-bezier(.2, 1.3, .4, 1), opacity .5s;
+}
+.tubo.abierto .tubo-cuerpo { transform: none; opacity: 1; transition-delay: .25s; }
+
+/* Tapas metálicas */
+.tubo-tapa {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid #6f6856; border-radius: 40px 40px 8px 8px;
+    background: linear-gradient(90deg, #8e8779, #f4eee0 30%, #c5bca8 65%, #827a69);
+    box-shadow: inset 0 2px 0 #ffffffaa, 0 3px 6px #0002;
+    color: #174b72; font-size: 10px; font-weight: 800; letter-spacing: .18em;
+}
+.tubo-tapa img { width: 30px; height: 30px; border-radius: 50%; background: #faf6eb; }
+.tubo-base { border-radius: 8px 8px 40px 40px; }
+.tubo-tapa button {
+    width: 30px; height: 30px; padding: 0; flex-shrink: 0;
+    border: 1px solid #123b59; border-radius: 50%;
+    background: linear-gradient(#527d98, #174b72); color: #fff;
+    font-size: 19px; line-height: 1; cursor: pointer;
+}
+.tubo-tapa button:focus-visible { outline: 3px solid #347d8a; outline-offset: 2px; }
+.tubo-puntos { display: flex; gap: 6px; }
+.tubo-puntos i { width: 7px; height: 7px; border-radius: 50%; background: #6f6856; }
+.tubo-puntos i.activo { background: var(--tono); box-shadow: 0 0 6px var(--tono); }
+
+/* Cilindro de cristal */
+.tubo-cristal {
+    margin: 0 10px; padding: 16px 12px;
+    background: linear-gradient(90deg, #7f9ca866, #ffffffcc 14%, #cfe4ec55 32%,
+                                #cfe4ec44 75%, #ffffffaa 88%, #6f8c9877);
+    border-left: 2px solid #8aa0a8; border-right: 2px solid #8aa0a8;
+}
+.tubo-pantalla {
+    position: relative;
+    display: flex; flex-direction: column; justify-content: center;
+    min-height: 300px; padding: 22px 16px;
+    border: 4px solid #3a4447; border-radius: 40px / 18px;
+    text-align: center; color: #fdfaf1;
+    background: radial-gradient(ellipse at 50% 45%,
+        color-mix(in srgb, var(--tono) 70%, #101c1e),
+        color-mix(in srgb, var(--tono) 28%, #0b1415));
+    box-shadow: inset 0 0 28px #000a, 0 0 20px color-mix(in srgb, var(--tono) 60%, transparent);
+    transition: background .6s, box-shadow .6s;
+}
+.tubo-pantalla::after { /* líneas de televisor */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    border-radius: inherit;
+    background: repeating-linear-gradient(#ffffff0a 0 1px, transparent 1px 4px);
+}
+.tubo-frase { margin: 0; font: italic 700 23px/1.4 Georgia, serif; text-shadow: 0 0 10px var(--tono); }
+.tubo-autor { margin: 18px 0 0; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.tubo-pantalla.cambiando p { animation: sintonizar .7s ease-out; }
+@keyframes sintonizar {
+    0% { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+    100% { opacity: 1; transform: none; filter: none; }
+}
+
+@media (max-width: 1219px) {
+    body { flex-direction: column; }
+    .tubo {
+        width: min(100%, 300px); max-height: 0;
+        transition: max-height .7s ease, margin .7s ease, visibility 0s .7s;
+    }
+    .tubo.abierto {
+        width: min(100%, 300px); max-height: 560px; margin: 22px 0 0;
+        transition: max-height .7s ease, margin .7s ease;
+    }
+    .tubo-cuerpo { width: 100%; }
+    .tubo-pantalla { min-height: 310px; }
+}
+
+/* ---------- HERBIE RECIBE UN MENSAJE ---------- */
+.susto, .corazones { display: none; }
+.herbie-svg.reaccion-mensaje .susto {
+    display: inline;
+    transform-box: fill-box; transform-origin: center;
+    animation: aparecer-susto .5s cubic-bezier(.2, 1.6, .4, 1);
+}
+@keyframes aparecer-susto { from { transform: scale(0); } to { transform: scale(1); } }
+.herbie-svg.reaccion-mensaje #cuerpo-completo,
+.herbie-svg.reaccion-mensaje #cuello { animation: sobresalto .9s ease-out; }
+.herbie-svg.reaccion-mensaje #cabeza { animation: mirar-tubo 1.8s ease-in-out; }
+@keyframes mirar-tubo {
+    0%, 100% { transform: rotate(0deg); translate: 0 0; }
+    15% { transform: rotate(0deg); translate: 0 -16px; }
+    40%, 85% { transform: rotate(9deg); translate: 0 0; }
+}
+
+/* ---------- COSQUILLAS EN EL EMBLEMA ---------- */
+.herbie-svg.cosquillas #emblema-fantastic-four {
+    transform-box: fill-box; transform-origin: center;
+    animation: girar-emblema 1.3s cubic-bezier(.3, .1, .2, 1);
+}
+@keyframes girar-emblema {
+    0% { transform: rotate(0); filter: none; }
+    50% { filter: drop-shadow(0 0 10px #6fd6ff) brightness(1.25); }
+    100% { transform: rotate(720deg); filter: none; }
+}
+.herbie-svg.cosquillas #cabeza { animation: risita .35s ease-in-out 5; }
+@keyframes risita {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-6deg); }
+    75% { transform: rotate(6deg); }
+}
+.herbie-svg.cosquillas .corazones { display: inline; }
+.corazon { opacity: 0; animation: volar-corazon 1.8s ease-out forwards; }
+.corazon.c1 { --x: -105px; --y: -90px; }
+.corazon.c2 { --x: -55px; --y: -165px; animation-delay: .15s; }
+.corazon.c3 { --x: 105px; --y: -100px; animation-delay: .3s; }
+.corazon.c4 { --x: 60px; --y: -170px; animation-delay: .45s; }
+.corazon.c5 { --x: 125px; --y: -20px; animation-delay: .6s; }
+@keyframes volar-corazon {
+    0% { opacity: 0; transform: translate(0, 0) scale(.3); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.3); }
+}
+.nota-reed.regano { animation: temblar .4s ease-in-out 3; }
+@keyframes temblar { 25% { rotate: -5deg; } 75% { rotate: 5deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .tubo, .tubo-cuerpo { transition: none !important; }
+    .tubo-pantalla p, .nota-reed, .corazon, .susto,
+    .herbie-svg #emblema-fantastic-four { animation: none !important; }
+}
+
+/* El estilo antiguo ponía fondo crema al pasar el cursor */
+.boton-mensaje:hover { background: linear-gradient(180deg, #346d91, #174568); }
+
+@media (max-width: 600px) {
+    .panel-inferior .boton-mensaje { flex: 1 1 100%; order: 2; }
+}
+
+/* =====================================================
+   ADORNOS DE CADA PERSONAJE
+   Van detrás del texto, sobre todo arriba y abajo.
+   ===================================================== */
+
+.tubo-pantalla { isolation: isolate; overflow: hidden; }
+.tubo-pantalla p { position: relative; z-index: 1; }
+.tubo-adorno { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.tubo-adorno svg { position: absolute; overflow: visible; }
+.tubo-adorno i { position: absolute; font-style: normal; }
+
+/* Doctor Strange */
+.sello { width: 108px; left: 50%; margin-left: -54px; opacity: .6;
+         filter: drop-shadow(0 0 4px #ff8a1e); animation: girar 18s linear infinite; }
+.sello.s1 { top: -18px; }
+.sello.s2 { bottom: -18px; animation-direction: reverse; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.tubo-adorno .chispa { bottom: 0; width: 4px; height: 4px; border-radius: 50%;
+    background: #ffd27a; box-shadow: 0 0 6px 2px #ff8a1e; opacity: 0;
+    animation: subir 4s linear infinite; }
+@keyframes subir {
+    15% { opacity: .9; }
+    100% { opacity: 0; transform: translate(12px, -200px); }
+}
+
+/* Gambit */
+.naipe { width: 36px; opacity: .8; filter: drop-shadow(0 0 7px #f05ee8);
+         animation: flotar-naipe 5s ease-in-out infinite alternate; }
+.naipe.n1 { left: 9%; top: 6%; --giro: -18deg; }
+.naipe.n2 { right: 9%; top: 9%; --giro: 16deg; animation-delay: -1.5s; }
+.naipe.n3 { left: 12%; bottom: 6%; --giro: 14deg; animation-delay: -3s; }
+.naipe.n4 { right: 11%; bottom: 8%; --giro: -12deg; animation-delay: -4s; }
+@keyframes flotar-naipe {
+    from { transform: translateY(-5px) rotate(var(--giro)); }
+    to { transform: translateY(8px) rotate(calc(var(--giro) * -.6)) rotateY(35deg); }
+}
+
+/* Spider-Man */
+.tela { width: 105px; opacity: .45; }
+.tela.t1 { left: 0; top: 0; }
+.tela.t2 { right: 0; bottom: 0; transform: rotate(180deg); }
+.colgando { position: absolute; right: 18%; top: 0; width: 26px; height: 62px;
+            transform-origin: top center; animation: colgar 5s ease-in-out infinite; }
+.colgando::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 20px;
+                    width: 1px; background: #fffc; }
+.colgando .bicho { width: 26px; left: 0; bottom: 0; }
+@keyframes colgar {
+    0%, 100% { height: 46px; rotate: 6deg; }
+    50% { height: 76px; rotate: -6deg; }
+}
+
+/* Loki */
+.corona { width: 96px; left: 50%; margin-left: -48px; top: 6px; opacity: .85;
+          filter: drop-shadow(0 0 8px #8dffb4); animation: levitar 4s ease-in-out infinite; }
+@keyframes levitar { 50% { transform: translateY(8px); } }
+.tubo-adorno .destello { color: #b9ffd0; text-shadow: 0 0 8px #3fe57f;
+    animation: titilar 3s ease-in-out infinite; }
+@keyframes titilar { 0%, 100% { opacity: .1; scale: .6; } 50% { opacity: .9; scale: 1.2; } }
+
+/* Gamora y Peter */
+.cassette { width: 88px; left: 50%; margin-left: -44px; bottom: 10px; opacity: .8;
+            animation: mecer 4s ease-in-out infinite alternate; }
+@keyframes mecer { from { rotate: -5deg; } to { rotate: 5deg; } }
+.cassette .rueda { animation: girar 3s linear infinite; }
+.tubo-adorno .nota { top: 26%; color: #ffd9a8; font-size: 17px; opacity: 0;
+    animation: flotar-nota 5s ease-in-out infinite; }
+@keyframes flotar-nota {
+    30% { opacity: .85; }
+    100% { opacity: 0; transform: translate(10px, -70px) rotate(20deg); }
+}
+
+/* Eliezer: verde y celeste */
+.tubo.dueto .tubo-pantalla {
+    background: linear-gradient(135deg, #17603a, #14454a 50%, #24647f, #17603a);
+    background-size: 260% 260%;
+    box-shadow: inset 0 0 28px #000a, -8px -6px 20px #35c06f99, 8px 6px 20px #7fd8f799;
+    animation: mezclar 7s ease-in-out infinite alternate;
+}
+@keyframes mezclar { from { background-position: 0 0; } to { background-position: 100% 100%; } }
+.tubo.dueto .tubo-frase { text-shadow: -1px 0 10px #35d17a, 1px 0 10px #8fe0ff; }
+.tubo.dueto .tubo-puntos i.activo { background: linear-gradient(90deg, #35c06f 50%, #7fd8f7 50%); }
+.cinta { left: 0; width: 100%; height: 54px; overflow: hidden !important;
+         opacity: .85; filter: drop-shadow(0 0 4px #ffffff66); }
+.cinta.arriba { top: 10px; }
+.cinta.abajo { bottom: 10px; }
+.cinta .corre { animation: correr 6s linear infinite; }
+.cinta.abajo .corre { animation-direction: reverse; }
+@keyframes correr { to { transform: translateX(-200px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .tubo-adorno *, .tubo.dueto .tubo-pantalla { animation: none !important; }
+    .tubo-adorno .chispa, .tubo-adorno .nota { opacity: .7; }
+}
