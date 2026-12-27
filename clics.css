@@ -1,0 +1,49 @@
+#pantalla > .zona-clic { position: absolute; z-index: 20; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 12px; }
+#pantalla > .zona-clic:focus-visible { outline: 3px solid #ffd23f; }
+#pantalla:not(.herbie-activo) > .zona-clic, #pantalla.herbie-reposo > .zona-clic,
+#pantalla:not(.herbie-activo) > .sorpresa-regalo, #pantalla.herbie-reposo > .sorpresa-regalo { display: none; }
+
+.sorpresa-regalo { position: absolute; z-index: 22; left: 50%; top: 45%; translate: -50% -50%; width: 180px;
+    padding: 12px; border-radius: 16px; background: #fffaf0f2; border: 3px solid #d9b24a; color: #29333a;
+    text-align: center; pointer-events: none; opacity: 0; visibility: hidden; scale: .6;
+    transition: opacity .3s, scale .3s, visibility .3s; }
+.sorpresa-regalo.visible { opacity: 1; visibility: visible; scale: 1; }
+.sorpresa-regalo p { margin: 8px 0 0; font-size: 12px; line-height: 1.4; }
+.sorpresa-regalo b { display: block; font: 700 17px Georgia, serif; }
+.caja-abierta { position: relative; height: 118px; }
+.base-caja, .tapa-caja { position: absolute; left: 50%; margin-left: -38px; width: 76px; background: linear-gradient(90deg, var(--c) 42%, #ffd35a 42% 58%, var(--c) 58%); border-radius: 4px; }
+.base-caja { bottom: 0; height: 42px; }
+.tapa-caja { bottom: 42px; height: 14px; z-index: 2; margin-left: -42px; width: 84px; animation: destapar .9s .3s forwards; }
+@keyframes destapar { to { translate: 55px -62px; rotate: 35deg; opacity: 0; } }
+.objeto { position: absolute; left: 50%; bottom: 36px; width: 100px; margin-left: -50px; animation: salir .8s .6s both cubic-bezier(.2, 1.5, .4, 1); }
+.objeto svg { display: block; width: 100%; overflow: visible; }
+@keyframes salir { from { translate: 0 30px; scale: .2; opacity: 0; } }
+.estirar svg { animation: estirar 1s 1.4s 2 ease-in-out; }
+@keyframes estirar { 50% { scale: 1.8 .7; } }
+.invisible svg { animation: esfumar 1.6s 1.5s ease-in-out; }
+@keyframes esfumar { 40%, 65% { opacity: .08; } }
+.tostar .dulce { animation: dorar 2s 1.4s forwards; }
+@keyframes dorar { to { fill: #d99a4e; } }
+.tostar .llama { animation: arder .3s infinite alternate; transform-origin: 40px 20px; }
+@keyframes arder { to { scale: 1.2 1.35; } }
+.golpe svg { animation: golpe .4s 1.4s 3; }
+@keyframes golpe { 50% { translate: 0 10px; } }
+.cargar .carga rect { animation: llenar .5s both; animation-delay: 1.4s; }
+.cargar .carga rect:nth-child(2) { animation-delay: 1.8s; }
+.cargar .carga rect:nth-child(3) { animation-delay: 2.2s; }
+@keyframes llenar { from { opacity: 0; } }
+
+.brinca { animation: brinca .9s ease-in-out; }
+@keyframes brinca { 30% { translate: 0 -14px; rotate: -8deg; } 60% { translate: 0 0; rotate: 8deg; } }
+.arbol.fiesta .bombillo { animation-duration: .25s; }
+.arbol.fiesta { filter: drop-shadow(0 0 10px #ffd23f); }
+.galletas.mordida { animation: mordida 1.5s; }
+@keyframes mordida { 25%, 75% { clip-path: inset(0 30% 0 0); } }
+.gira { animation: giro 1.2s ease-in-out; }
+@keyframes giro { to { rotate: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .brinca, .galletas.mordida, .gira, .caja-abierta svg, .caja-abierta svg * { animation: none !important; }
+    .tapa-caja { display: none; }
+    .objeto { animation: none; }
+}

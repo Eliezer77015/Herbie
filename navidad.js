@@ -28,10 +28,11 @@
     function copos(cantidad, semilla, min, extra, duraMin, duraExtra, suelo) {
         return veces(cantidad, (i) => {
             const n = i + semilla;
-            const tam = min + azar(n + 7) * extra;
+            const cristal = suelo && i % 4 === 0;
+            const tam = cristal ? 8 + azar(n + 7) * 4 : min + azar(n + 7) * extra;
             const dura = duraMin + azar(n + 13) * duraExtra;
             const piso = suelo ? `--suelo:${85 + azar(n + 41) * 9}%;` : "";
-            return `<i style="left:${azar(n) * 100}%;width:${tam}px;height:${tam}px;${piso}` +
+            return `<i class="${cristal ? "cristal" : ""}" style="left:${azar(n) * 100}%;width:${tam}px;height:${tam}px;${piso}` +
                 `animation-duration:${dura}s;animation-delay:-${azar(n + 29) * dura}s"></i>`;
         });
     }
@@ -57,7 +58,7 @@
         </svg>`);
 
     crear("nieve-baranda", ventana);
-    crear("nieve-balcon", ventana, copos(60, 200, 3.5, 3, 7, 6, true));
+    crear("nieve-balcon", ventana, copos(48, 200, 3, 3, 8, 7, true));
     crear("ventisca", ventana, copos(130, 500, 2, 4, 1.4, 1.6));
     crear("escarcha", ventana);
 
