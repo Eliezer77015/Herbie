@@ -17,10 +17,9 @@
         decir(`UN REGALO PARA ${para}`);
     }
 
-    // Reinicia una animación en un elemento.
+    // Si ya se está moviendo, se ignora el toque hasta que termine.
     function animar(el, clase, ms) {
-        el.classList.remove(clase);
-        void el.getBoundingClientRect();
+        if (el.classList.contains(clase)) return;
         el.classList.add(clase);
         setTimeout(() => el.classList.remove(clase), ms);
     }
@@ -32,8 +31,8 @@
         [".fondo-apartamento > .arbol", "Tocar el árbol", (el) => { animar(el, "fiesta", 3000); decir("¡MODO FIESTA EN EL ÁRBOL!"); }],
         [".fondo-apartamento > .chocolate", "Tomar chocolate", (el) => { animar(el, "brinca", 900); decir("CUIDADO, ESTÁ CALENTITO ♥"); }],
         [".fondo-apartamento > .galletas", "Probar una galleta", (el) => { animar(el, "morder", 2500); decir("¡ÑAM! FALTA UNA GALLETA"); }],
-        [".coronita.izq", "Girar la corona", (el) => animar(el, "gira", 1200)],
-        [".coronita.der", "Girar la corona", (el) => animar(el, "gira", 1200)]
+        [".coronita.izq", "Girar la corona", (el) => animar(el, "gira", 700)],
+        [".coronita.der", "Girar la corona", (el) => animar(el, "gira", 700)]
     ];
 
     const zonas = COSAS.map(([selector, nombre, accion]) => {
@@ -52,6 +51,7 @@
     function colocar() {
         const p = pantalla.getBoundingClientRect();
         zonas.forEach(({ el, boton }) => {
+            if (el.matches(".gira, .brinca")) return;
             const r = el.getBoundingClientRect();
             Object.assign(boton.style, {
                 left: `${r.left - p.left - pantalla.clientLeft}px`,
@@ -62,7 +62,6 @@
         });
     }
     new ResizeObserver(colocar).observe(pantalla);
-    pantalla.addEventListener("pointerenter", colocar);
     window.addEventListener("load", colocar);
     colocar();
 })();
