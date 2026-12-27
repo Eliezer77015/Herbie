@@ -143,13 +143,30 @@
           <image href="assets/logo-4.png" x="38" y="5" width="24" height="24"/>
         </svg>`);
 
+    // Lo que sale de cada regalo (dibujado alrededor del punto 0,0).
+    const SORPRESAS = {
+        REED: '<path d="M-22 -4H22V4H-22Z" fill="#2b7fb8"/><path d="M-12 -4V4M0 -4V4M12 -4V4" stroke="#fff" stroke-width="3"/><path d="M-22 -2h-5M-22 2h-5M22 -2h5M22 2h5" stroke="#2b7fb8" stroke-width="1.2"/>',
+        SUE: '<circle r="12" fill="#dff3ff" stroke="#5f9ab8" stroke-width="1.5"/><path d="M0 -7L-5 1H-2L-6 6H6L2 1H5Z" fill="#3f8a58"/><g fill="#fff"><circle cx="-6" cy="-4" r="1.2"/><circle cx="6" cy="-2" r="1"/></g><path d="M-10 10H10L8 15H-8Z" fill="#8b5a36"/>',
+        BEN: '<g fill="#c98d4b" stroke="#6b4020" stroke-width="1.2" stroke-linejoin="round"><path d="M-17 2L-11 -9L1 -7L3 7L-7 12L-15 9Z"/><path d="M1 -5L10 -11L18 -3L16 8L5 10Z"/></g><path d="M-10 -2L-5 1L-6 6M9 -5L11 1L15 2" stroke="#4a2a14" stroke-width="1.2" fill="none"/>',
+        JOHNNY: '<path d="M0 4V17" stroke="#8b5a36" stroke-width="2.5"/><rect class="dulce" x="-7" y="-7" width="14" height="14" rx="5" fill="#fffaf0" stroke="#b9905a"/><path class="llama" d="M0 -18Q7 -12 3 -9Q0 -7 -3 -9Q-6 -13 0 -18Z" fill="#ff9a2e"/>',
+        FRANKLIN: '<path d="M0 -16Q9 -7 7 9H-7Q-9 -7 0 -16Z" fill="#f4f1e8" stroke="#4b6270"/><circle cy="-3" r="3" fill="#7cc4e8" stroke="#2b5d7c"/><path d="M-7 2L-12 12L-6 9ZM7 2L12 12L6 9Z" fill="#c93a30"/><path class="llama" d="M-4 10Q0 22 4 10Z" fill="#ffb43a"/>',
+        HERBIE: '<rect x="-13" y="-7" width="24" height="15" rx="2" fill="#e9edf0" stroke="#33586e" stroke-width="1.5"/><rect x="11" y="-3" width="3" height="7" fill="#33586e"/><g fill="#35c06f"><rect x="-10" y="-4" width="5" height="9"/><rect x="-3" y="-4" width="5" height="9"/><rect x="4" y="-4" width="5" height="9"/></g>'
+    };
+
     const caja = (x, y, w, h, color, cinta, nombre) => `
-        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${color}" stroke="#0003" stroke-width="1"/>
-        <rect x="${x - 1.5}" y="${y}" width="${w + 3}" height="7" rx="2" fill="${color}" stroke="#0004" stroke-width="1"/>
-        <path d="M${x + w / 2} ${y} v${h}" stroke="${cinta}" stroke-width="4"/>
-        <path d="M${x + w / 2} ${y} q-12 -12 -10 -1z M${x + w / 2} ${y} q12 -12 10 -1z" fill="${cinta}"/>
-        <rect x="${x + 1}" y="${y + h - 13}" width="${w - 2}" height="10" rx="2" fill="#fffaf0"/>
-        <text x="${x + w / 2}" y="${y + h - 5.5}" text-anchor="middle" font-size="6.6" font-weight="bold" fill="#29333a">${nombre}</text>`;
+        <g class="caja" data-para="${nombre}">
+          <g transform="translate(${x + w / 2} ${y - 14})"><g class="sorpresa">${SORPRESAS[nombre]}</g></g>
+          <g class="cuerpo">
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${color}" stroke="#0003"/>
+            <path d="M${x + w / 2} ${y} v${h}" stroke="${cinta}" stroke-width="4"/>
+            <rect x="${x + 1}" y="${y + h - 13}" width="${w - 2}" height="10" rx="2" fill="#fffaf0"/>
+            <text x="${x + w / 2}" y="${y + h - 5.5}" text-anchor="middle" font-size="6.6" font-weight="bold" fill="#29333a">${nombre}</text>
+          </g>
+          <g class="tapa-regalo">
+            <rect x="${x - 1.5}" y="${y}" width="${w + 3}" height="7" rx="2" fill="${color}" stroke="#0004"/>
+            <path d="M${x + w / 2} ${y} q-12 -12 -10 -1z M${x + w / 2} ${y} q12 -12 10 -1z" fill="${cinta}"/>
+          </g>
+        </g>`;
     const pila = (cajas) => `<svg viewBox="0 0 108 66"><ellipse cx="54" cy="62" rx="54" ry="4" fill="#1b2e3840"/>${cajas}</svg>`;
 
     crear("regalos der", sala, pila(
@@ -167,10 +184,16 @@
         <path d="M27 22 q8 1 5 8 q-2 4 -6 2" fill="none" stroke="#174c78" stroke-width="2.5"/>
         <ellipse cx="17.5" cy="18" rx="9.5" ry="3" fill="#6b3f22" stroke="#fffaf0" stroke-width="1.5"/>
         <text x="17.5" y="33" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">4</text></svg>`);
-    crear("galletas", sala, `<svg viewBox="0 0 60 30">
-        <ellipse cx="30" cy="22" rx="28" ry="7" fill="#fffaf0" stroke="#aeb8bc" stroke-width="1.5"/>
-        <g fill="#c98a45" stroke="#8a5a28" stroke-width="1"><circle cx="19" cy="18" r="8"/><circle cx="41" cy="18" r="8"/><circle cx="30" cy="13" r="8"/></g>
-        <g fill="#4a2a14"><circle cx="17" cy="17" r="1.4"/><circle cx="22" cy="20" r="1.2"/><circle cx="29" cy="11" r="1.4"/><circle cx="33" cy="15" r="1.2"/><circle cx="43" cy="17" r="1.4"/></g></svg>`);
+    const galleta = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-9 0Q-9 -6 -2 -6Q8 -7 9 0Q8 5 0 5Q-9 5 -9 0Z" fill="#d49a55" stroke="#8a5a28"/><g fill="#4a2a14"><circle cx="-4" cy="-2" r="1.3"/><circle cx="2" cy="1" r="1.5"/><circle cx="4" cy="-3" r="1"/></g></g>`;
+    crear("galletas", sala, `<svg viewBox="0 0 60 36">
+        <ellipse cx="30" cy="29" rx="29" ry="6.5" fill="#2b7fb8"/><ellipse cx="30" cy="27.5" rx="27" ry="5.5" fill="#fffaf0"/>
+        <g transform="translate(43 16) rotate(9)" fill="#b9783c" stroke="#7a4b22" stroke-linejoin="round">
+          <path d="M-4 -3L-10 -3V2L-4 2L-7 10H-2L0 5L2 10H7L4 2L10 2V-3L4 -3Z"/><circle cy="-7" r="5.5"/>
+          <path d="M-2.5 -6Q0 -3 2.5 -6M-8 -2V1M8 -2V1" stroke="#fff" fill="none"/>
+          <g fill="#3a2210" stroke="none"><circle cx="-2" cy="-8" r=".8"/><circle cx="2" cy="-8" r=".8"/><circle cy="0" r="1" fill="#c93a30"/></g></g>
+        ${galleta(16, 24)}${galleta(17, 18)}
+        <g class="entera">${galleta(29, 25)}</g>
+        <g class="mordida"><path transform="translate(29 25)" d="M-9 0Q-9 -6 -2 -6Q-1 -2 3 -3Q3 1 9 0Q8 5 0 5Q-9 5 -9 0Z" fill="#d49a55" stroke="#8a5a28"/><g fill="#d49a55"><circle cx="40" cy="28" r="1.2"/><circle cx="43" cy="30" r=".9"/><circle cx="37" cy="31" r=".8"/></g></g></svg>`);
 
     // ---------- DE NOCHE, LAS LUCES SIGUEN BRILLANDO ----------
     // La sala se oscurece en reposo; esta capa repite solo las luces
