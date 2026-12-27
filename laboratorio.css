@@ -1053,3 +1053,44 @@ body {
         align-items: center;
     }
 }
+
+/* ---------- VOLUMEN IGUAL EN TODOS LOS NAVEGADORES ---------- */
+.control-volumen input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 18px;
+    background: transparent;
+    --nivel: 60%;
+}
+.control-volumen input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #174b72 var(--nivel), #f4f1ea var(--nivel));
+    box-shadow: inset 0 0 0 1px #8e877988;
+}
+.control-volumen input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border: 0;
+    border-radius: 50%;
+    background: #174b72;
+}
+.control-volumen input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: #f4f1ea;
+}
+.control-volumen input[type="range"]::-moz-range-progress {
+    height: 6px;
+    border-radius: 999px;
+    background: #174b72;
+}
+.control-volumen input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 0;
+    border-radius: 50%;
+    background: #174b72;
+}
