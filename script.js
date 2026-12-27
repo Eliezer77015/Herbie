@@ -652,3 +652,10 @@ audioMelodia.addEventListener("ended", () => {
 });
 
 botonMelodia.addEventListener("click", alternarMelodia);
+
+// Pinta de azul la parte llena de la barra de volumen.
+function pintarVolumen() {
+    controlVolumen.style.setProperty("--nivel", `${controlVolumen.value}%`);
+}
+controlVolumen.addEventListener("input", pintarVolumen);
+pintarVolumen();
