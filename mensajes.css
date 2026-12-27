@@ -246,3 +246,11 @@
     .tubo-adorno *, .tubo.dueto .tubo-pantalla { animation: none !important; }
     .tubo-adorno .chispa, .tubo-adorno .nota { opacity: .7; }
 }
+
+/* Los corazones se animan solo al tocar el emblema */
+.corazon { animation: none; }
+.herbie-svg.cosquillas .corazon { animation: volar-corazon 1.8s ease-out forwards !important; }
+.herbie-svg.cosquillas .corazon.c2 { animation-delay: .15s !important; }
+.herbie-svg.cosquillas .corazon.c3 { animation-delay: .3s !important; }
+.herbie-svg.cosquillas .corazon.c4 { animation-delay: .45s !important; }
+.herbie-svg.cosquillas .corazon.c5 { animation-delay: .6s !important; }
