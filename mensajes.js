@@ -10,7 +10,7 @@ const FRASES = [
       autor: "Gambit", color: "#d44fd0", adorno: "cartas" },
     { texto: "Tú eres mi camino.",
       autor: "Spider-Man", color: "#e8433a", adorno: "arana" },
-    { texto: "I just want you to be okey.",
+    { texto: "I just want you to be okay.",
       autor: "Loki", color: "#3fb46a", adorno: "cuernos" },
     { texto: "I bet we were fun.",
       autor: "Gamora to Peter Quill", color: "#3aa7d8", adorno: "cassette" },

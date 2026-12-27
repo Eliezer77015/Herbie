@@ -1,0 +1,230 @@
+/* =====================================================
+   EDICIÓN NAVIDEÑA
+   ===================================================== */
+
+/* ---------- INVIERNO DETRÁS DEL CRISTAL ----------
+   Capas, de atrás hacia delante:
+   cielo (1) · Santa (2) · nieve lejana (3) · balcón (4) */
+.cielo-invierno, .nieve-lejana, .piso-invierno, .nieve-balcon,
+.ventisca, .escarcha { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+.cielo-invierno { z-index: 1; background: linear-gradient(180deg, #7fa6c4cc, #b9d3e2aa 70%, #ffffff00); transition: opacity 2s; }
+.pantalla.herbie-reposo .cielo-invierno { opacity: 0; }
+
+.nieve-lejana i, .nieve-balcon i, .ventisca i { position: absolute; top: -10px; border-radius: 50%; background: #fff; }
+
+/* Nieve lejana: baja por la ciudad y se pierde tras el balcón */
+.nieve-lejana { z-index: 3; }
+.nieve-lejana i { opacity: .85; box-shadow: 0 0 2px 1px #5d84a055; animation: nevar linear infinite; }
+@keyframes nevar {
+    from { top: -3%; translate: 0 0; }
+    50% { translate: 12px 0; }
+    to { top: 102%; translate: -8px 0; }
+}
+
+/* Suelo del balcón, con un tono frío para que la nieve blanca resalte */
+.piso-invierno { z-index: 4; top: auto; height: 15.5%; background: linear-gradient(180deg, #84a6c1aa, #5f87a8cc); }
+
+/* Nieve acumulada sobre la baranda */
+.nieve-baranda { position: absolute; z-index: 4; left: 0; right: 0; top: 83%; height: 5px; pointer-events: none;
+    background: radial-gradient(ellipse 50% 100% at 50% 100%, #fff 96%, #fff0) 0 100% / 23px 100% repeat-x,
+                radial-gradient(ellipse 50% 70% at 50% 100%, #fff 96%, #fff0) 9px 100% / 17px 100% repeat-x;
+    filter: drop-shadow(0 2px 1px #4f789688); }
+
+/* Nieve del balcón: cae, golpea el suelo, deja un montoncito
+   que se queda un momento y se derrite (no se acumula) */
+.nieve-balcon { z-index: 4; }
+.nieve-balcon i { box-shadow: 0 0 2px 1px #4f7896aa; animation: posarse linear infinite; }
+@keyframes posarse {
+    0%   { top: -3%; translate: 0 0; scale: 1; opacity: 1; }
+    25%  { translate: 11px 0; }
+    55%  { top: var(--suelo); translate: 0 0; scale: 1; }
+    58%  { top: var(--suelo); scale: 2.8 .6; }
+    61%  { top: var(--suelo); scale: 2.1 .9; }
+    88%  { top: var(--suelo); scale: 2.1 .8; opacity: 1; }
+    100% { top: var(--suelo); scale: 2.8 .3; opacity: 0; }
+}
+/* El "puf" al tocar el suelo */
+.nieve-balcon i::after {
+    content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid #fff; opacity: 0;
+    animation: puf linear infinite; animation-duration: inherit; animation-delay: inherit;
+}
+@keyframes puf {
+    0%, 54% { opacity: 0; scale: 1; }
+    56%     { opacity: 1; scale: 1.2; }
+    66%     { opacity: 0; scale: 2.6; }
+    100%    { opacity: 0; }
+}
+
+/* Ventisca de "¡Sorpréndeme!": solo afuera */
+.ventisca { z-index: 4; opacity: 0; transition: opacity .6s; }
+.ventisca i { box-shadow: 0 0 3px 1px #4f789688; animation: ventear linear infinite; }
+@keyframes ventear { from { top: -5%; translate: 60px 0; } to { top: 104%; translate: -90px 0; } }
+.pantalla:has(.reaccion-nevada) .ventisca { opacity: 1; }
+
+.escarcha { z-index: 6; background:
+    radial-gradient(ellipse 22% 26% at 0 100%, #ffffffdd, #ffffff00 70%),
+    radial-gradient(ellipse 22% 26% at 100% 100%, #ffffffdd, #ffffff00 70%),
+    radial-gradient(ellipse 14% 20% at 4% 62%, #ffffff99, #ffffff00 70%),
+    radial-gradient(ellipse 14% 20% at 96% 62%, #ffffff99, #ffffff00 70%); }
+
+.muneco { position: absolute; z-index: 4; left: 24%; bottom: 7%; width: 7%; pointer-events: none; }
+.muneco svg { display: block; width: 100%; overflow: visible; }
+
+/* ---------- SANTA: pequeño y lejano, tras los edificios cercanos ---------- */
+.santa { position: absolute; z-index: 2; width: 31%; top: 14%; left: 104%; pointer-events: none; }
+.santa svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 0 3px #fffa); }
+.santa.volando { animation: trineo 14s linear; }
+@keyframes trineo {
+    0% { left: 104%; top: 22%; }
+    25% { top: 12%; }
+    50% { top: 17%; }
+    75% { top: 9%; }
+    100% { left: -36%; top: 15%; }
+}
+.santa.volando .patas-a, .santa.volando .patas-b { transform-box: fill-box; transform-origin: top center; animation: galope .5s ease-in-out infinite alternate; }
+.santa.volando .patas-b { animation-delay: -.5s; }
+@keyframes galope { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+.santa.volando .saludo { transform-box: fill-box; transform-origin: bottom right; animation: saludar .7s ease-in-out infinite alternate; }
+@keyframes saludar { to { transform: rotate(24deg); } }
+.santa .estela { animation: titilar-luz .6s linear infinite; }
+.nariz-lider { filter: drop-shadow(0 0 4px #ff3b30); }
+
+/* HERBIE sigue a Santa con la cabeza */
+.herbie-svg.mirando-santa #cabeza { animation: seguir-santa 9s ease-in-out; }
+@keyframes seguir-santa {
+    0%, 100% { transform: rotate(0deg); }
+    20%, 30% { transform: rotate(9deg); }
+    70%, 82% { transform: rotate(-9deg); }
+}
+
+/* ---------- LUCES DEL ARCO Y CORONAS ---------- */
+.arco-luces { position: absolute; z-index: 5; left: 6%; top: 12%; width: 88%; height: 62%; pointer-events: none; }
+.arco-luces i { position: absolute; width: 7px; height: 9px; margin: -4px 0 0 -3.5px; border-radius: 50%; animation: titilar-luz 1.8s ease-in-out infinite; }
+.arco-luces i:nth-child(3n+1) { background: #ff4d45; box-shadow: 0 0 7px 2px #ff4d4599; }
+.arco-luces i:nth-child(3n+2) { background: #ffd23f; box-shadow: 0 0 7px 2px #ffd23f99; }
+.arco-luces i:nth-child(3n) { background: #4bb8ff; box-shadow: 0 0 7px 2px #4bb8ff99; }
+
+.coronita { position: absolute; z-index: 6; top: 31%; width: 7.6%; pointer-events: none; }
+.coronita.izq { left: .4%; }
+.coronita.der { right: .4%; }
+.coronita svg, .arbol svg, .regalos svg, .chocolate svg, .galletas svg { display: block; width: 100%; overflow: visible; }
+
+/* ---------- SALA: sin quitar nada ----------
+   El árbol está de pie detrás del sofá y de la planta; los regalos,
+   en el suelo de piedra, delante del foso. */
+.arbol, .regalos, .chocolate, .galletas { position: absolute; pointer-events: none; }
+.arbol { z-index: 2; left: 72%; bottom: 21%; width: 15%; }
+.regalos { z-index: 7; width: 14.5%; bottom: 3.6%; }
+.regalos.der { left: 75%; }
+.regalos.izq { left: 10.5%; }
+.chocolate { z-index: 6; left: 31.6%; bottom: 13.8%; width: 4%; }
+.galletas { z-index: 6; left: 63.4%; bottom: 13.8%; width: 6.6%; }
+.vapor path { animation: humear 2.4s ease-in-out infinite; }
+.vapor path + path { animation-delay: -1.2s; }
+@keyframes humear { 0% { opacity: 0; translate: 0 4px; } 45% { opacity: .95; } 100% { opacity: 0; translate: 0 -7px; } }
+
+.bombillo { animation: titilar-luz 1.8s ease-in-out infinite; }
+.bombillo.b0 { fill: #ff4d45; }
+.bombillo.b1 { fill: #ffd23f; animation-delay: -.6s; }
+.bombillo.b2 { fill: #6fd0ff; animation-delay: -1.2s; }
+.estrella-4 { filter: drop-shadow(0 0 7px #ffd23f); }
+@keyframes titilar-luz { 50% { opacity: .4; } }
+
+/* De noche: solo las luces, encendidas sobre la sala a oscuras */
+#pantalla > .luces-noche { position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 2.5s, visibility 2.5s; }
+#pantalla.herbie-reposo > .luces-noche { opacity: 1; visibility: visible; }
+.noche-pared { position: absolute; inset: 0 0 22%; } /* mismo tamaño que la pared */
+.luces-noche .bombillo { filter: drop-shadow(0 0 4px #fff6c8); }
+
+/* ---------- CONSOLA ---------- */
+.pantalla-marco { position: relative; }
+.guirnalda {
+    position: absolute; z-index: 25; top: -4px; left: 22px; right: 22px; height: 26px;
+    display: flex; justify-content: space-between; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 0, transparent 62%, #2f6b45 66%, #2f6b45 78%, transparent 82%) 0 0 / 48px 18px repeat-x;
+}
+.guirnalda i { width: 9px; height: 13px; margin-top: 11px; border-radius: 50%; animation: titilar-luz 1.8s ease-in-out infinite; }
+.guirnalda i:nth-child(odd) { margin-top: 6px; }
+.guirnalda i:nth-child(4n+1) { background: #ff4d45; box-shadow: 0 0 8px #ff4d45; }
+.guirnalda i:nth-child(4n+2) { background: #ffc521; box-shadow: 0 0 8px #ffc521; }
+.guirnalda i:nth-child(4n+3) { background: #35c06f; box-shadow: 0 0 8px #35c06f; }
+.guirnalda i:nth-child(4n) { background: #35a7ee; box-shadow: 0 0 8px #35a7ee; }
+
+.botas { display: flex; gap: 3px; justify-content: center; }
+.botas svg { width: 30px; height: 39px; transform-origin: 50% 0; animation: colgar-bota 4s ease-in-out infinite; }
+.botas svg:nth-child(even) { animation-delay: -2s; }
+@keyframes colgar-bota { 0%, 100% { rotate: -5deg; } 50% { rotate: 5deg; } }
+@media (min-width: 900px) { .botas { position: absolute; left: 24px; top: 30px; } }
+@media (max-width: 899px) { .botas { width: 100%; } }
+
+.logo-navidad { position: relative; display: inline-flex; }
+.logo-navidad::after {
+    content: ""; position: absolute; left: 2px; top: -11px; width: 24px; height: 17px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 17'><path d='M3 13Q7 -2 16 3Q20 5 21 12L15 8L18 13Z' fill='%23c4352c'/><rect x='1' y='11' width='19' height='5' rx='2.5' fill='%23fff' stroke='%23999'/><circle cx='21' cy='12' r='2.8' fill='%23fff' stroke='%23999'/></svg>") no-repeat;
+    rotate: -14deg;
+}
+
+/* ---------- HERBIE ---------- */
+.astas, .nariz, .luces-herbie, .regalo-herbie, .taza-herbie { display: none; }
+.herbie-svg.reaccion-chef .gorro-navidad,
+.herbie-svg.reaccion-reno .gorro-navidad { display: none; }
+
+.herbie-svg.reaccion-reno .astas, .herbie-svg.reaccion-reno .nariz { display: inline; }
+.herbie-svg.reaccion-reno .nariz { animation: titilar-luz .5s linear infinite; filter: drop-shadow(0 0 8px #ff3b30); }
+.herbie-svg.reaccion-reno #cabeza { animation: menear .6s ease-in-out 4; }
+@keyframes menear { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+
+.herbie-svg.reaccion-regalo .regalo-herbie { display: inline; animation: subir-regalo .6s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes subir-regalo { from { translate: 0 90px; opacity: 0; } }
+.herbie-svg.reaccion-regalo .tapa { animation: abrir-tapa 2s 1s both; }
+@keyframes abrir-tapa { 0% { translate: 0 0; } 25%, 100% { translate: 0 -34px; } }
+.herbie-svg.reaccion-regalo .chispas { animation: salir-chispas 2s 1s both; }
+@keyframes salir-chispas { 0% { opacity: 0; translate: 0 45px; } 30%, 100% { opacity: 1; translate: 0 0; } }
+
+/* Nevada: mira hacia la ventana a un lado y al otro */
+.herbie-svg.reaccion-nevada #cabeza { animation: asombrarse 4.2s ease-in-out; }
+@keyframes asombrarse {
+    0%, 100% { transform: rotate(0); translate: 0 0; }
+    12% { translate: 0 -12px; }
+    30%, 45% { transform: rotate(-10deg); translate: 0 0; }
+    65%, 82% { transform: rotate(10deg); }
+}
+
+.herbie-svg.reaccion-luces .luces-herbie { display: inline; }
+.luces-herbie circle { animation: titilar-luz .8s linear infinite; }
+
+/* Chocolate caliente en la pinza */
+.herbie-svg.reaccion-chocolate .taza-herbie { display: inline; }
+.herbie-svg.reaccion-chocolate #brazo-derecho { transform-box: view-box; transform-origin: 208px 208px; animation: brindar 3s ease-in-out; }
+@keyframes brindar { 0%, 100% { transform: rotate(0); } 18%, 82% { transform: rotate(-24deg); } 50% { transform: rotate(-32deg); } }
+
+/* ---------- PANTALLAS PEQUEÑAS ---------- */
+@media (max-width: 520px) {
+    .arco-luces { left: 5%; width: 90%; height: 60%; }
+    .arco-luces i { width: 5px; height: 6px; margin: -3px 0 0 -2.5px; }
+    .guirnalda i:nth-child(n+13) { display: none; }
+    .arbol { left: 70%; bottom: 23%; width: 19%; }
+    .coronita { width: 9%; }
+    .regalos { width: 18.5%; bottom: 7.2%; }
+    /* Letrero más compacto para que no tape los regalos */
+    #pantalla.herbie-activo .estado-pantalla,
+    #pantalla.herbie-reposo .estado-pantalla { letter-spacing: 1px; font-size: 10px; }
+    .chocolate { left: 31%; width: 5.4%; }
+    .galletas { left: 62.2%; width: 9%; }
+    .regalos.der { left: 78%; }
+    .regalos.izq { left: 3.5%; }
+    .santa { width: 40%; }
+}
+
+@media (max-width: 360px) {
+    #pantalla.herbie-activo .estado-pantalla,
+    #pantalla.herbie-reposo .estado-pantalla { letter-spacing: 0; font-size: 8px; padding: 3px 8px; white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nieve-lejana i { animation-duration: 20s !important; }
+    .nieve-balcon i { animation-duration: 18s !important; }
+    .nieve-balcon i::after { display: none; }
+    .ventisca, .santa { display: none; }
+}
